@@ -1,745 +1,1497 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026 Gemini Wrapped — S Leharin Nisha</title>
-<style>
-  :root {
-    --bg: #07070b;
-    --surface: #111119;
-    --surface-2: #181824;
-    --border: rgba(255,255,255,0.1);
-    --text: #f5f5f7;
-    --muted: #9ca3af;
-    --cyan: #00bfff;
-    --amber: #ff7e00;
-    --violet: #a855f7;
-    --emerald: #10b981;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-  .shell {
-    width: 100%;
-    max-width: 760px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cyan);
-  }
-  .controls {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .btn {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 7px 13px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.18s ease;
-  }
-  .btn:hover { border-color: var(--cyan); color: #fff; }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--cyan), #0284c7);
-    color: #031018;
-    border: none;
-  }
-  .progress-row {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 5px;
-  }
-  .prog-seg {
-    height: 4px;
-    background: rgba(255,255,255,0.14);
-    border-radius: 99px;
-    overflow: hidden;
-    cursor: pointer;
-  }
-  .prog-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--cyan), var(--amber));
-    transition: width 0.1s linear;
-  }
-  .pills {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .pills::-webkit-scrollbar { display: none; }
-  .pill {
-    white-space: nowrap;
-    background: var(--surface);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 6px 11px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .pill.active {
-    background: rgba(0,191,255,0.14);
-    color: var(--cyan);
-    border-color: var(--cyan);
-  }
-  .card {
-    background: linear-gradient(165deg, #13131f 0%, #0b0b12 100%);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 26px;
-    min-height: 470px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
-    position: relative;
-    overflow: hidden;
-  }
-  .slide { display: none; animation: fadeIn 0.28s ease; }
-  .slide.active { display: block; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 8px;
-  }
-  h1 {
-    font-size: clamp(26px, 4.5vw, 38px);
-    line-height: 1.12;
-    font-weight: 800;
-    margin-bottom: 12px;
-  }
-  h2 {
-    font-size: clamp(21px, 3.6vw, 29px);
-    line-height: 1.18;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-  .grad {
-    background: linear-gradient(90deg, var(--cyan), #60a5fa, var(--amber));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .sub {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 18px;
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 12px;
-    margin-top: 10px;
-  }
-  .box {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 15px;
-  }
-  .box h3 {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 5px;
-    color: #fff;
-  }
-  .box p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(0,191,255,0.14);
-    color: var(--cyan);
-    margin-bottom: 7px;
-  }
-  .tag.amber { background: rgba(255,126,0,0.16); color: var(--amber); }
-  .tag.green { background: rgba(16,185,129,0.16); color: var(--emerald); }
-  .stat-big {
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--cyan);
-    line-height: 1.1;
-  }
-  .toggle-row {
-    display: inline-flex;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 3px;
-    margin-bottom: 14px;
-  }
-  .toggle-btn {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    padding: 6px 12px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .toggle-btn.active {
-    background: var(--cyan);
-    color: #031018;
-  }
-  .chip-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .chip {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 7px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .script-box {
-    background: #0a0a10;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    max-height: 310px;
-    overflow-y: auto;
-    font-size: 13px;
-    line-height: 1.65;
-    color: #e5e7eb;
-    white-space: pre-wrap;
-  }
-  .script-box h4 {
-    color: var(--amber);
-    font-size: 13px;
-    margin: 12px 0 4px;
-  }
-  .script-box h4:first-child { margin-top: 0; }
-  .receipt {
-    background: #f8fafc;
-    color: #0f172a;
-    border-radius: 14px;
-    padding: 18px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px;
-    line-height: 1.55;
-  }
-  .receipt-line {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px dashed #cbd5e1;
-    padding: 5px 0;
-    gap: 10px;
-  }
-  .footer-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-  .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.88);
-    z-index: 50;
-    padding: 20px;
-    overflow-y: auto;
-    align-items: center;
-    justify-content: center;
-  }
-  .modal.open { display: flex; }
-  .modal-card {
-    background: #11111a;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    max-width: 720px;
-    width: 100%;
-    padding: 24px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Gemini Wrapped — S Leharin Nisha</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (ZERO-DEPENDENCY, IMMEDIATE RENDER)
+       ===================================================================== */
+    :root {
+      --bg-void: #08090C;
+      --bg-charcoal: #11141B;
+      --bg-panel: #171B24;
+      --bg-elevated: #1E2430;
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --cyan: #00BFFF;
+      --cyan-dim: rgba(0, 191, 255, 0.14);
+      --cyan-border: rgba(0, 191, 255, 0.42);
+      --amber: #FF7E00;
+      --amber-dim: rgba(255, 126, 0, 0.15);
+      --amber-border: rgba(255, 126, 0, 0.45);
+      --text-primary: #F4F6FA;
+      --text-secondary: #A6B0C3;
+      --text-muted: #6C7689;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Technical Cutting-Mat Grid Background */
+    body {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(0, 191, 255, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(255, 126, 0, 0.08), transparent 42%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    /* Main Responsive App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      min-height: min(840px, calc(100vh - 24px));
+      background: linear-gradient(165deg, #10131A 0%, #090A0E 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(0, 191, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Story Progress Bars */
+    .progress-row {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      padding: 14px 16px 8px;
+      z-index: 10;
+    }
+
+    .progress-track {
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    /* Header & Direct Chapter Strip */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 16px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 10;
+    }
+
+    .brand-tag {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--cyan);
+      background: var(--bg-elevated);
+    }
+
+    /* Scrollable Chapter Pill Bar for Instant Jumping */
+    .chapter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      scrollbar-width: none;
+    }
+
+    .chapter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chap-pill {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chap-pill.active {
+      background: var(--cyan);
+      color: #05070A;
+      border-color: var(--cyan);
+    }
+
+    /* Slide Viewport */
+    .slide-viewport {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .slide-viewport::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .slide-viewport::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+
+    /* Reusable Card & Typography Utilities */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .eyebrow.amber {
+      color: var(--amber);
+    }
+
+    .slide-h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-h2 {
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #FFFFFF 10%, var(--cyan) 55%, var(--amber) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .card.cyan-glow {
+      border-color: var(--cyan-border);
+      box-shadow: 0 0 24px rgba(0, 191, 255, 0.08);
+    }
+
+    .card.amber-glow {
+      border-color: var(--amber-border);
+      box-shadow: 0 0 24px rgba(255, 126, 0, 0.09);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .badge-cyan {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid var(--cyan-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Interactive Segmented Toggle */
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active-cyan {
+      background: var(--cyan);
+      color: #05070A;
+    }
+
+    .seg-btn.active-amber {
+      background: var(--amber);
+      color: #05070A;
+    }
+
+    /* Action Buttons */
+    .btn-primary {
+      background: linear-gradient(95deg, var(--cyan), #38BDF8);
+      color: #04070B;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-amber {
+      background: linear-gradient(95deg, var(--amber), #FFA033);
+      color: #04070B;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Verbatim Tanglish Script Reader */
+    .script-box {
+      background: #0C0E14;
+      border: 1px solid var(--amber-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .script-sec {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .script-sec:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .script-heading {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .script-body {
+      font-size: 13px;
+      line-height: 1.72;
+      color: #F3F5F9;
+      white-space: pre-line;
+    }
+
+    /* Receipt Styling */
+    .receipt-paper {
+      background: #F7F7F5;
+      color: #111318;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border-top: 6px dashed #111318;
+      border-bottom: 6px dashed #111318;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px dotted rgba(17, 19, 24, 0.22);
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(11, 13, 18, 0.95);
+    }
+
+    .nav-arrow {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .nav-arrow:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: var(--bg-elevated);
+    }
+
+    .nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 54px;
+      text-align: center;
+    }
+
+    /* Full-Screen Modal for Script Reader */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: #08090C;
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--cyan);
+      color: #05070A;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 191, 255, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
-<div class="shell">
-  <div class="topbar">
-    <div class="brand">✦ 2026 GEMINI WRAPPED // S LEHARIN NISHA</div>
-    <div class="controls">
-      <button class="btn" id="playBtn" onclick="togglePlay()">Pause</button>
-      <button class="btn" onclick="goTo(0)">Restart</button>
-    </div>
-  </div>
-
-  <div class="progress-row" id="progressRow"></div>
-  <div class="pills" id="pillRow"></div>
-
-  <div class="card">
-    <!-- SLIDE 0: COVER -->
-    <div class="slide active" data-title="01 Cover">
-      <div class="eyebrow">2026 Year in Review • Chennai → Hyderabad</div>
-      <h1>Your 2026 <span class="grad">Gemini Wrapped</span></h1>
-      <p class="sub">Archetype: <strong>The Full-Stack Hardware-to-Pixel Builder</strong>. From wiring 24GHz radars to ESP32s and winning Student of the Year in 1st Year, to launching Tarqivi and scripting original cinema.</p>
-      <div class="grid-2">
-        <div class="box">
-          <div class="tag amber">Headline Honour</div>
-          <div class="stat-big">Student of the Year</div>
-          <p style="margin-top:6px;">AMET University at NIAT Hyderabad — achieved in your very 1st year.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Academic Jump</div>
-          <div class="stat-big">8.8 → 9.0 CGPA</div>
-          <p style="margin-top:6px;">B.Tech CSE momentum alongside 80+ Python & C++ DSA problems for ICPC prep.</p>
-        </div>
-      </div>
+  <main class="app-shell" aria-label="2026 Gemini Wrapped Interactive Recap">
+    <!-- 10-Segment Story Progress Bar -->
+    <div class="progress-row" id="progressRow">
+      <div class="progress-track" data-idx="0"><div class="progress-fill" style="width: 100%;"></div></div>
+      <div class="progress-track" data-idx="1"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="2"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="3"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="4"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="5"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="6"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="7"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="8"><div class="progress-fill"></div></div>
+      <div class="progress-track" data-idx="9"><div class="progress-fill"></div></div>
     </div>
 
-    <!-- SLIDE 1: HEADLINE HONOURS -->
-    <div class="slide" data-title="02 Honours">
-      <div class="eyebrow">Podium & Recognition</div>
-      <h2>Awards & <span class="grad">Breakthrough Wins</span></h2>
-      <p class="sub">Hardware prototypes, national hackathons, and campus leadership that defined 2026.</p>
-      <div class="grid-2">
-        <div class="box">
-          <div class="tag amber">1st Year Champion</div>
-          <h3>Student of the Year — AMET (NIAT Hyd)</h3>
-          <p>Recognized for all-round engineering, design execution, and innovation in Year 1.</p>
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-tag">
+        <span class="brand-kicker" id="headerKicker">CHAPTER 01 // ARCHETYPE</span>
+        <span class="brand-title">2026 GEMINI WRAPPED • S LEHARIN NISHA</span>
+      </div>
+      <div class="top-controls">
+        <button type="button" class="ctrl-btn" id="playPauseBtn" aria-label="Toggle autoplay">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span id="playPauseText">Pause</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Direct Chapter Navigation Pills -->
+    <nav class="chapter-strip" id="chapterStrip" aria-label="Story Chapters"></nav>
+
+    <!-- Main Slide Viewport (Pre-populated with Slide 1 so it NEVER renders blank) -->
+    <section class="slide-viewport" id="slideViewport" aria-live="polite">
+      <div class="slide-content">
+        <div class="badge badge-amber">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          VERIFIED 2026 TELEMETRY
         </div>
-        <div class="box">
-          <div class="tag">NIAT Makers Conclave</div>
-          <h3>2nd Place Overall (48/50) • Top 10 Finalist</h3>
-          <p>Pitched GhostTrack live in Hyderabad with full radar + edge vision hardware.</p>
+        <h1 class="slide-h1">Your 2026<br><span class="gradient-text">Gemini Wrapped</span></h1>
+        <p style="font-size: 13px; color: var(--text-secondary);">
+          <strong style="color: #fff;">S Leharin Nisha</strong> • B.Tech CSE (AMET | NIAT Hyderabad)
+        </p>
+
+        <div class="card cyan-glow">
+          <div class="eyebrow">2026 AI ARCHETYPE</div>
+          <h2 class="slide-h2" style="margin: 6px 0 8px;">The Full-Stack Hardware-to-Pixel Builder</h2>
+          <p style="font-size: 12.5px; color: var(--text-secondary);">
+            Most builders stay in one lane. In 2026, you won <strong style="color: #fff;">Student of the Year</strong> in your 1st year, wired <strong style="color: var(--cyan);">24GHz mmWave radars</strong> to ESP32s &amp; YOLOv8n, founded <strong style="color: var(--amber);">Tarqivi</strong>, applied to Y Combinator, sculpted 1:64 F1 cars, and drafted a Tamil/Tanglish thriller screenplay.
+          </p>
         </div>
-        <div class="box">
-          <div class="tag green">Devpost GIC 2030</div>
-          <h3>8th in Gallery — Velow AI</h3>
-          <p>Rebranded from AuraFlow AI; React + FastAPI + Llama 3.3 market research engine.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Founder Milestone</div>
-          <h3>Y Combinator Application (Nov 2026)</h3>
-          <p>Took MemoDrop (Team Vectra) from hackathon MVP to a formal YC submission.</p>
+
+        <div class="grid-2">
+          <div class="card amber-glow">
+            <div class="eyebrow amber">1ST YEAR HONOUR</div>
+            <div style="font-size: 15px; font-weight: 800; margin-top: 4px;">Student of the Year</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">AMET at NIAT Hyderabad</div>
+          </div>
+          <div class="card cyan-glow">
+            <div class="eyebrow">MAKERS CONCLAVE</div>
+            <div style="font-size: 15px; font-weight: 800; margin-top: 4px;">2nd Place (48/50)</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">GhostTrack AI Vision</div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">ACADEMIC SURGE</div>
+            <div style="font-size: 15px; font-weight: 800; margin-top: 4px;">9.0 CGPA (Sem 2)</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Up from 8.8 in Sem 1</div>
+          </div>
+          <div class="card">
+            <div class="eyebrow amber">STARTUP FOUNDED</div>
+            <div style="font-size: 15px; font-weight: 800; margin-top: 4px;">Tarqivi (9 Services)</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Design, Web &amp; AI Studio</div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- Bottom Prev / Next Bar -->
+    <footer class="bottom-nav">
+      <button type="button" class="nav-arrow" id="prevBtn" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Prev
+      </button>
+      <span class="slide-counter" id="slideCounter">01 / 10</span>
+      <button type="button" class="nav-arrow" id="nextBtn">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </footer>
+
+    <!-- Full-Screen Script Reader Modal -->
+    <div class="modal-overlay" id="scriptModal" role="dialog" aria-modal="true" aria-label="Full Tanglish Script Reader">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--amber-border);">
+        <div>
+          <div class="eyebrow amber">VERBATIM ORIGINAL DRAFT // TANGLISH</div>
+          <div style="font-size: 15px; font-weight: 800;">Short Film Story (Full Text)</div>
+        </div>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" class="btn-amber" id="modalCopyScriptBtn">Copy Script</button>
+          <button type="button" class="ctrl-btn" id="closeScriptModalBtn">Close ✕</button>
+        </div>
+      </div>
+      <div id="modalScriptContent" style="flex: 1; overflow-y: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 12px;"></div>
     </div>
+  </main>
 
-    <!-- SLIDE 2: GHOSTTRACK -->
-    <div class="slide" data-title="03 GhostTrack">
-      <div class="eyebrow">Flagship Hardware + Edge AI</div>
-      <h2><span class="grad">GhostTrack</span> Blind-Spot System</h2>
-      <p class="sub">Heavy commercial vehicle Blind-Spot Information System (BSIS) engineered from scratch.</p>
-      <div class="toggle-row">
-        <button class="toggle-btn active" id="gt2026Btn" onclick="setGT('2026')">2026 Podium Build</button>
-        <button class="toggle-btn" id="gt2027Btn" onclick="setGT('2027')">2027 Upgrade Roadmap</button>
-      </div>
-      <div id="gt2026" class="grid-2">
-        <div class="box">
-          <div class="tag">Sensor Fusion</div>
-          <h3>24GHz Radar + CMOS Camera</h3>
-          <p>Real-time proximity detection paired with ESP32 microcontroller telemetry.</p>
-        </div>
-        <div class="box">
-          <div class="tag amber">Edge Vision</div>
-          <h3>Raspberry Pi 5 + YOLOv8n-pose</h3>
-          <p>On-device vulnerable road user detection with 48/50 evaluation score.</p>
-        </div>
-      </div>
-      <div id="gt2027" class="grid-2" style="display:none;">
-        <div class="box">
-          <div class="tag green">Next-Gen Hardware</div>
-          <h3>60GHz Radar + 160° FOV USB Cam</h3>
-          <p>Higher resolution multi-target tracking and wide-angle blind-spot coverage.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Software Ecosystem</div>
-          <h3>Companion Driver App</h3>
-          <p>Dedicated mobile alert & fleet telemetry interface paired with the hardware unit.</p>
-        </div>
-      </div>
-    </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
 
-    <!-- SLIDE 3: TARQIVI & CLIENT WORK -->
-    <div class="slide" data-title="04 Tarqivi">
-      <div class="eyebrow">Startup & Product Launches</div>
-      <h2><span class="grad">Tarqivi</span> & Real-World Shipping</h2>
-      <p class="sub">Building your 9-service startup alongside production web and brand deliveries.</p>
-      <div class="grid-2">
-        <div class="box">
-          <div class="tag amber">Your Startup</div>
-          <h3>Tarqivi — 9 Core Services</h3>
-          <p>End-to-end UI/UX design, brand identity, web engineering, and AI automation solutions.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Hospitality Tech</div>
-          <h3>Nolita Web (nolita-web.onrender.com)</h3>
-          <p>Mobile table reservation engine with UPI deposit locks & local SEO pitched to Chennai cafes like The Brew Room.</p>
-        </div>
-        <div class="box">
-          <div class="tag green">Production Deploy</div>
-          <h3>sb_enterprises</h3>
-          <p>Full business web application built and deployed in July 2026.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Brand Systems</div>
-          <h3>WeFixBug & In-House Pasta Store</h3>
-          <p>Cybersecurity brand guide/favicon (Jan) + full Illustrator/Figma brand identity for a pasta concept (Sep–Oct).</p>
-        </div>
-      </div>
-    </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // =====================================================================
+      // DATA DEFINITIONS (100% VERIFIED)
+      // =====================================================================
+      var SLIDE_META = [
+        { short: '01 Cover', kicker: 'CHAPTER 01 // ARCHETYPE' },
+        { short: '02 Honours', kicker: 'CHAPTER 02 // PODIUM & AWARDS' },
+        { short: '03 GhostTrack', kicker: 'CHAPTER 03 // HARDWARE + AI VISION' },
+        { short: '04 Projects', kicker: 'CHAPTER 04 // TARQIVI & BUILDS' },
+        { short: '05 Launches', kicker: 'CHAPTER 05 // WEB, OSS & LEADERSHIP' },
+        { short: '06 Stack', kicker: 'CHAPTER 06 // TECH & DESIGN MATRIX' },
+        { short: '07 Academics', kicker: 'CHAPTER 07 // CGPA & ICPC DSA' },
+        { short: '08 Script', kicker: 'CHAPTER 08 // TANGLISH SCREENPLAY' },
+        { short: '09 Side Quests', kicker: 'CHAPTER 09 // CRAFT, WELLNESS & FUEL' },
+        { short: '10 2027 Receipt', kicker: 'CHAPTER 10 // 2027 QUEUE & RECEIPT' }
+      ];
 
-    <!-- SLIDE 4: AI & HACKATHONS -->
-    <div class="slide" data-title="05 AI Builds">
-      <div class="eyebrow">Agents, RAG & Hackathons</div>
-      <h2>AI Systems & <span class="grad">Hackathon Sprints</span></h2>
-      <p class="sub">Shipping full-stack AI workspaces, payment recovery engines, and CLI agents.</p>
-      <div class="grid-2">
-        <div class="box">
-          <div class="tag">Team Vectra</div>
-          <h3>MemoDrop</h3>
-          <p>FastAPI, React, Groq, Whisper & pgvector workspace built across TakeOver'26 & iQOO Chennai City Battle.</p>
-        </div>
-        <div class="box">
-          <div class="tag amber">Fintech AI</div>
-          <h3>RecovAI — Razorpay Buildathon</h3>
-          <p>6-block automated payment failure recovery engine with live Streamlit benchmark dashboard.</p>
-        </div>
-        <div class="box">
-          <div class="tag green">Climate & Ocean</div>
-          <h3>NeerAI (SIH26212) & FloatChat</h3>
-          <p>Circular wastewater + biogas telemetry (Arduino Mega) & 4D WebGL ocean query system (ORION 1.0).</p>
-        </div>
-        <div class="box">
-          <div class="tag">Personal Agents</div>
-          <h3>Mom-Mode CLI & Jarvis v2.0</h3>
-          <p>Published Mom-Mode Productivity on GitHub and architected Jarvis (jarvis-claw) with ChromaDB & Murf.ai.</p>
-        </div>
-      </div>
-    </div>
+      var TARQIVI_SERVICES = [
+        '01. UI/UX Design & Wireframing',
+        '02. Brand Identity, Logos & Style Guides',
+        '03. Full-Stack Web Development',
+        '04. AI Automation Workflows',
+        '05. RAG & Agentic AI Systems',
+        '06. MVP & Interactive Prototyping',
+        '07. WCAG Accessibility & UX Audits',
+        '08. Product Strategy & Pitch Decks',
+        '09. AI Media & Prompt Engineering'
+      ];
 
-    <!-- SLIDE 5: DESIGN & OPEN SOURCE -->
-    <div class="slide" data-title="06 Design & Dev">
-      <div class="eyebrow">UI/UX, Open Source & Community</div>
-      <h2>Pixels, Audits & <span class="grad">Leadership</span></h2>
-      <div class="grid-2">
-        <div class="box">
-          <div class="tag">2-Month Internship</div>
-          <h3>UI/UX Design & Research</h3>
-          <p>Ran A/B tests, WCAG accessibility audits, and usability testing after correcting offer title to UI/UX.</p>
-        </div>
-        <div class="box">
-          <div class="tag amber">Product Flows</div>
-          <h3>BoatiGo & Booking UX Layouts</h3>
-          <p>Manually crafted BoatiGo tourism mobile screens plus Earnings Analytics & Walk-in Booking UX flows.</p>
-        </div>
-        <div class="box">
-          <div class="tag green">Open Source</div>
-          <h3>GSoC 2026 & pocketpy 2.1.8</h3>
-          <p>Compiled pocketpy 2.1.8 from source and submitted your Google Summer of Code proposal.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Speaking & Teaching</div>
-          <h3>Zoho SDE Podcast & MBA Workshop</h3>
-          <p>Hosted a live competitive programming podcast and taught custom Gemini Gems to MBA students.</p>
-        </div>
-      </div>
-    </div>
+      var STACK_ITEMS = [
+        { name: 'Python', cat: 'AI & Backend', role: 'Core / ML' },
+        { name: 'C++', cat: 'AI & Backend', role: 'ICPC / DSA' },
+        { name: 'SQL', cat: 'AI & Backend', role: 'Relational' },
+        { name: 'FastAPI', cat: 'AI & Backend', role: 'REST APIs' },
+        { name: 'LangChain', cat: 'AI & Backend', role: 'Agents' },
+        { name: 'Groq', cat: 'AI & Backend', role: 'Fast Inference' },
+        { name: 'Ollama', cat: 'AI & Backend', role: 'Local LLMs' },
+        { name: 'pgvector', cat: 'AI & Backend', role: 'Vector DB' },
+        { name: 'ChromaDB', cat: 'AI & Backend', role: 'Embeddings' },
+        { name: 'YOLOv8', cat: 'AI & Backend', role: 'Edge Vision' },
+        { name: 'React.js', cat: 'Frontend & Web', role: 'Frontend' },
+        { name: 'Tailwind CSS', cat: 'Frontend & Web', role: 'Styling' },
+        { name: 'Node.js', cat: 'Frontend & Web', role: 'Runtime' },
+        { name: 'Express', cat: 'Frontend & Web', role: 'Backend' },
+        { name: 'Framer', cat: 'Frontend & Web', role: 'Portfolio' },
+        { name: 'Streamlit', cat: 'Frontend & Web', role: 'AI Apps' },
+        { name: 'Raspberry Pi 5', cat: 'Hardware & Edge', role: 'Edge Linux' },
+        { name: 'ESP32', cat: 'Hardware & Edge', role: 'Microcontroller' },
+        { name: 'Arduino Mega 2560', cat: 'Hardware & Edge', role: 'Embedded' },
+        { name: '24GHz Radar', cat: 'Hardware & Edge', role: 'mmWave Sensor' },
+        { name: 'Adobe Illustrator', cat: 'Design & Craft', role: 'Brand Vector' },
+        { name: 'Figma', cat: 'Design & Craft', role: 'UI/UX Systems' },
+        { name: 'Molded Clay', cat: 'Design & Craft', role: '1:64 Sculpting' },
+        { name: 'Brush Pens', cat: 'Design & Craft', role: 'Watercolor Art' }
+      ];
 
-    <!-- SLIDE 6: TECH MATRIX -->
-    <div class="slide" data-title="07 Stack">
-      <div class="eyebrow">2026 Toolkit</div>
-      <h2>Your <span class="grad">Full-Stack Matrix</span></h2>
-      <p class="sub">Filter by discipline to inspect the tools you built with across 2026.</p>
-      <div class="toggle-row">
-        <button class="toggle-btn active" onclick="filterStack('all', this)">All (20)</button>
-        <button class="toggle-btn" onclick="filterStack('ai', this)">AI & Data</button>
-        <button class="toggle-btn" onclick="filterStack('web', this)">Web & Backend</button>
-        <button class="toggle-btn" onclick="filterStack('hw', this)">Hardware</button>
-        <button class="toggle-btn" onclick="filterStack('design', this)">Design</button>
-      </div>
-      <div class="chip-wrap" id="stackWrap"></div>
-    </div>
+      // EXACT, UNABRIDGED VERBATIM TANGLISH STORY
+      var TANGLISH_STORY = [
+        {
+          heading: '1. The Parallel Dream (Opening Scene):',
+          body: 'Oru ponnu thoongittu irukka, avalukku oru close-up shot. Ava oru parallel world maari oru dream paakura. Adhula upcoming weeks or months-la nadakka pora oru situation munnadiye theriyudhu. Aana romba specific-ah face-o details-o illa. Oru vishayathoda intention enna, edhukku nadakkudhu, adhoda effect enna aagum ngra vishayam mattum theriyudhu—real world-la spot-la theriyaadha vishayangal dream-la theriyudhu. Aana adha yaar, epdi panna poranga nu theriyaadhu; adha therinjikka ava real life-la wait panni observe pannanum.'
+        },
+        {
+          heading: '2. The Classroom Dream vs. Reality Incident:',
+          body: 'Andha dream-la oru paiyanum oru ponnum pakathu pakathula ukkandhirupaanga. Andha paiyan forcefully kaiya thooki andha ponnoda mandaila vachu desk-la dabaal-nu adichu full-ah ratham varra maari oru visual varum.\nReal life college-la, ponnunga pakathula ponnunga dhaan ukkaruvanga ngra naala, ava pakathula entha paiyanum ukkarala nu ava adha perusa eduthukka maatta. Aana oru naal, pakathula ukkandhirukura ponnu dream-la andha paiyan thookina adhey maari kaiya thooki ivaloda thalai pakkam kai vaika varuva. Lead ponnu bayandhu "vendam vendam kaiya edu" nu thatti viduva—indha edam oru comedy-ah irukkum, adhey samayam avalukku "iva dhaan andha aalo" nu sus-ah irukkum. Aana udane nadakkura vera oru vishayathula, dream-la vandha andha character pakathula ukkandhirukura ponnu illa, adhu vera oru aal dhaan nu avalukku confirm aayidum.'
+        },
+        {
+          heading: '3. The 45-Second Subtle Love Scene:',
+          body: 'Kadhaiyoda oru 45 seconds-la, oru paiyanukum indha ponnukum ulla relationship love-ah maarum/confirm aagum. Anga hugging, kissing, illa "I love you" nu edhuvume irukkaadhu.\nCharacter background: Indha ponnu cinema industry-la oru choreographer, good money earning. Andha paiyan oru independent artist aaga try pannittu irukkaan, easy-ah opportunity kidaikkadhu, so Zomato delivery otturaan.\nThe Moment: Paiyan thannoda career struggles pathi konjam pulambittu, ponnoda kanna kooda paakama career focus-la pesittu iruppaan (background-la music pogum). Ponnu kitta neraya kaasu irundhaalum, ava thaana vaangikira maari illama, avan kitta rights eduthu edho oru chinna vishayam keppa (like "ice cream vaangi thariya" concept). Andha ponnu avana hug pannuva—idhu avanga oru nalla relationship-la irukkanga, idhu love/marriage-ku pogum ngra vishayatha confirm pannum.'
+        },
+        {
+          heading: '4. The Core Emotional & Social Message:',
+          body: 'Oru ponnu innoru ponnu kitta feel panni sonna udane purinjikittu console pannuvaanga. Aana oru paiyan innoru paiyan kitta sonna "chinna kuzhandha maari pannadha" nu respect panna maattanga. Ponnunga dhaan feelings-ah better-ah purinjipaanga. Oru paiyan ponnu kitta thannoda feelings-ah sollumbodhu, ava adha ketta udane, "vera yaarum purinjikkala, iva mattum dhaan purinjikira" nu andha paiyan adha love-nu thappa purinjikira chance irukku.\nAdhey maari, oru paiyan azhudha "ponnu maari azhaadha" nu solli rendu gender-aiyume degrade panranga. Yaar azhudhaalum "azhadha, sahikkala" nu sollaama, avanga ulla irukkura motha feelings-aiyum ippo full-ah azhuthu mudichidanum—konjam konjama aprom azhaama, ore time-la kotti theekka avangalukku oru safe space/person irukkanum ngra vishayam dhaan nee convey panna nenaikira message.'
+        }
+      ];
 
-    <!-- SLIDE 7: FILMMAKING & TANGLISH STORY -->
-    <div class="slide" data-title="08 Script">
-      <div class="eyebrow">Filmmaking & Screenwriting • Original Tanglish Draft</div>
-      <h2>Your <span class="grad">Short Film Story</span></h2>
-      <p class="sub">Your complete, unedited 4-part story in the exact Tanglish you wrote it.</p>
-      <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="openModal()">Expand Full-Screen Reader</button>
-        <button class="btn" id="copyScriptBtn" onclick="copyScript()">Copy Exact Script</button>
-      </div>
-      <div class="script-box" id="scriptContainer"></div>
-    </div>
+      var QUEUE_ITEMS = [
+        { title: 'IIT Madras BS Machine Learning Foundations', sub: 'Finish playlists by January 15, 2027', done: true },
+        { title: 'Neosapien Voice AI & STT Wearable Research', sub: 'Kick off speech-to-text wearable research project', done: false },
+        { title: 'GhostTrack Hardware v2.0 Upgrade', sub: '60GHz radar + 160° FOV USB camera + companion driver app', done: false },
+        { title: 'Complete Tanglish Thriller & Learn Animation', sub: 'Finish short film script & learn digital animation', done: false }
+      ];
 
-    <!-- SLIDE 8: SIDE QUESTS, CRAFT & FUEL -->
-    <div class="slide" data-title="09 Craft & Life">
-      <div class="eyebrow">Off-Screen & Side Quests</div>
-      <h2>Sculpting, Art & <span class="grad">2026 Rituals</span></h2>
-      <div class="grid-2">
-        <div class="box">
-          <div class="tag amber">Miniature Clay Sculpting</div>
-          <h3>1:64 Ferrari SF-25 (#16) & More</h3>
-          <p>Hand-sculpted Leclerc's SF-25, a merged Senna (#12) × Leclerc (#16) helmet, Nichirin katana & Hanafuda/Giyu keychain.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Illustration & Poetry</div>
-          <h3>Brush Pens, Pinup & Verse</h3>
-          <p>Water-and-fire elemental hands with watercolor blending, digital sketches in Pinup, and original poetry.</p>
-        </div>
-        <div class="box">
-          <div class="tag green">Wellness Milestone</div>
-          <h3>57.8 kg → 55.9 kg</h3>
-          <p>Hit 0.5 kg/week target with 60-min daily active goals, walking, planks, squats & daily ABC-ginger-lemon shots.</p>
-        </div>
-        <div class="box">
-          <div class="tag">Daily Fuel & Fandoms</div>
-          <h3>Orange Espresso & F1</h3>
-          <p>Sugar-free muddled orange espresso, honey-whipped coffee, 2 Orbit/Center Fresh gums, Demon Slayer & A Thousand Splendid Suns.</p>
-        </div>
-      </div>
-    </div>
+      // =====================================================================
+      // APP STATE
+      // =====================================================================
+      var currentIdx = 0;
+      var isPlaying = true;
+      var progressPct = 0;
+      var SLIDE_MS = 9500;
+      var lastTime = Date.now();
 
-    <!-- SLIDE 9: 2027 QUEUE & RECEIPT -->
-    <div class="slide" data-title="10 Receipt">
-      <div class="eyebrow">2027 Queue & Official Summary</div>
-      <h2>Your <span class="grad">2026 Telemetry Receipt</span></h2>
-      <p class="sub">2027 Queue: IITM BS ML Foundations (by Jan 15) • Neosapien Voice AI project • GhostTrack 60GHz + Driver App • Digital Animation.</p>
-      <div class="receipt" id="receiptBox">
-        <div style="text-align:center; font-weight:800; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:6px;">
-          GEMINI WRAPPED 2026 // S LEHARIN NISHA
-        </div>
-        <div class="receipt-line"><span>HEADLINE AWARD</span><strong>STUDENT OF THE YEAR (AMET @ NIAT HYD)</strong></div>
-        <div class="receipt-line"><span>MAKERS CONCLAVE</span><strong>2ND PLACE (48/50) — GHOSTTRACK</strong></div>
-        <div class="receipt-line"><span>ACADEMIC CGPA</span><strong>8.8 (SEM 1) → 9.0 (SEM 2)</strong></div>
-        <div class="receipt-line"><span>STARTUP</span><strong>TARQIVI (9 SERVICES)</strong></div>
-        <div class="receipt-line"><span>SHIPPED BUILDS</span><strong>MEMODROP, VELOW AI (#8), NOLITA, SB_ENT</strong></div>
-        <div class="receipt-line"><span>OPEN SOURCE</span><strong>GSOC 2026 / POCKETPY 2.1.8</strong></div>
-        <div class="receipt-line"><span>SCREENPLAY</span><strong>4-PART TANGLISH THRILLER DRAFT</strong></div>
-        <div class="receipt-line"><span>2027 NEXT UP</span><strong>IITM ML • NEOSAPIEN • GHOSTTRACK 60GHZ</strong></div>
-      </div>
-      <div style="margin-top:12px;">
-        <button class="btn btn-primary" id="copyReceiptBtn" onclick="copyReceipt()">Copy Receipt to Clipboard</button>
-      </div>
-    </div>
+      var ghostTrackMode = '2026'; // '2026' or '2027'
+      var stackFilter = 'All';
+      var tarqiviExpanded = true;
 
-    <div class="footer-nav">
-      <button class="btn" onclick="prevSlide()">← Prev</button>
-      <span id="counter" style="font-size:12px; color:var(--muted); font-weight:600;">01 / 10</span>
-      <button class="btn btn-primary" onclick="nextSlide()">Next →</button>
-    </div>
-  </div>
-</div>
+      // =====================================================================
+      // DOM REFERENCES
+      // =====================================================================
+      var viewport = document.getElementById('slideViewport');
+      var headerKicker = document.getElementById('headerKicker');
+      var slideCounter = document.getElementById('slideCounter');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var playPauseBtn = document.getElementById('playPauseBtn');
+      var playPauseText = document.getElementById('playPauseText');
+      var chapterStrip = document.getElementById('chapterStrip');
+      var progressTracks = document.querySelectorAll('.progress-track');
+      var progressFills = document.querySelectorAll('.progress-fill');
+      var scriptModal = document.getElementById('scriptModal');
+      var modalScriptContent = document.getElementById('modalScriptContent');
+      var toastEl = document.getElementById('toast');
 
-<!-- FULL SCREEN SCRIPT MODAL -->
-<div class="modal" id="scriptModal">
-  <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <strong style="color:var(--cyan);">Original Tanglish Short Film Story — Full Script</strong>
-      <button class="btn" onclick="closeModal()">Close ✕</button>
-    </div>
-    <div class="script-box" id="modalScriptContainer" style="max-height:70vh;"></div>
-  </div>
-</div>
+      // =====================================================================
+      // HELPERS (CLIPBOARD + TOAST)
+      // =====================================================================
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
 
-<script>
-const TANG_STORY = `1. The Parallel Dream (Opening Scene):
-Oru ponnu thoongittu irukka, avalukku oru close-up shot. Ava oru parallel world maari oru dream paakura. Adhula upcoming weeks or months-la nadakka pora oru situation munnadiye theriyudhu. Aana romba specific-ah face-o details-o illa. Oru vishayathoda intention enna, edhukku nadakkudhu, adhoda effect enna aagum ngra vishayam mattum theriyudhu—real world-la spot-la theriyaadha vishayangal dream-la theriyudhu. Aana adha yaar, epdi panna poranga nu theriyaadhu; adha therinjikka ava real life-la wait panni observe pannanum.
+      function copyTextSafe(text, successMsg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (err) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast(successMsg);
+            });
+          }
+        }
+      }
 
-2. The Classroom Dream vs. Reality Incident:
-Andha dream-la oru paiyanum oru ponnum pakathu pakathula ukkandhirupaanga. Andha paiyan forcefully kaiya thooki andha ponnoda mandaila vachu desk-la dabaal-nu adichu full-ah ratham varra maari oru visual varum.
-Real life college-la, ponnunga pakathula ponnunga dhaan ukkaruvanga ngra naala, ava pakathula entha paiyanum ukkarala nu ava adha perusa eduthukka maatta. Aana oru naal, pakathula ukkandhirukura ponnu dream-la andha paiyan thookina adhey maari kaiya thooki ivaloda thalai pakkam kai vaika varuva. Lead ponnu bayandhu "vendam vendam kaiya edu" nu thatti viduva—indha edam oru comedy-ah irukkum, adhey samayam avalukku "iva dhaan andha aalo" nu sus-ah irukkum. Aana udane nadakkura vera oru vishayathula, dream-la vandha andha character pakathula ukkandhirukura ponnu illa, adhu vera oru aal dhaan nu avalukku confirm aayidum.
+      function getFullScriptText() {
+        return TANGLISH_STORY.map(function (s) {
+          return s.heading + '\n' + s.body;
+        }).join('\n');
+      }
 
-3. The 45-Second Subtle Love Scene:
-Kadhaiyoda oru 45 seconds-la, oru paiyanukum indha ponnukum ulla relationship love-ah maarum/confirm aagum. Anga hugging, kissing, illa "I love you" nu edhuvume irukkaadhu.
-Character background: Indha ponnu cinema industry-la oru choreographer, good money earning. Andha paiyan oru independent artist aaga try pannittu irukkaan, easy-ah opportunity kidaikkadhu, so Zomato delivery otturaan.
-The Moment: Paiyan thannoda career struggles pathi konjam pulambittu, ponnoda kanna kooda paakama career focus-la pesittu iruppaan (background-la music pogum). Ponnu kitta neraya kaasu irundhaalum, ava thaana vaangikira maari illama, avan kitta rights eduthu edho oru chinna vishayam keppa (like "ice cream vaangi thariya" concept). Andha ponnu avana hug pannuva—idhu avanga oru nalla relationship-la irukkanga, idhu love/marriage-ku pogum ngra vishayatha confirm pannum.
+      // =====================================================================
+      // BUILD CHAPTER PILLS
+      // =====================================================================
+      SLIDE_META.forEach(function (meta, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chap-pill' + (idx === 0 ? ' active' : '');
+        btn.textContent = meta.short;
+        btn.addEventListener('click', function () {
+          goToSlide(idx);
+        });
+        chapterStrip.appendChild(btn);
+      });
 
-4. The Core Emotional & Social Message:
-Oru ponnu innoru ponnu kitta feel panni sonna udane purinjikittu console pannuvaanga. Aana oru paiyan innoru paiyan kitta sonna "chinna kuzhandha maari pannadha" nu respect panna maattanga. Ponnunga dhaan feelings-ah better-ah purinjipaanga. Oru paiyan ponnu kitta thannoda feelings-ah sollumbodhu, ava adha ketta udane, "vera yaarum purinjikkala, iva mattum dhaan purinjikira" nu andha paiyan adha love-nu thappa purinjikira chance irukku.
-Adhey maari, oru paiyan azhudha "ponnu maari azhaadha" nu solli rendu gender-aiyume degrade panranga. Yaar azhudhaalum "azhadha, sahikkala" nu sollaama, avanga ulla irukkura motha feelings-aiyum ippo full-ah azhuthu mudichidanum—konjam konjama aprom azhaama, ore time-la kotti theekka avangalukku oru safe space/person irukkanum ngra vishayam dhaan nee convey panna nenaikira message.`;
+      progressTracks.forEach(function (track, idx) {
+        track.addEventListener('click', function () {
+          goToSlide(idx);
+        });
+      });
 
-const STACK = [
-  { name: "Python", cat: "ai" }, { name: "YOLOv8n-pose", cat: "ai" },
-  { name: "LangChain", cat: "ai" }, { name: "Groq / Ollama", cat: "ai" },
-  { name: "pgvector / ChromaDB", cat: "ai" }, { name: "RAGAS / LangSmith", cat: "ai" },
-  { name: "FastAPI", cat: "web" }, { name: "React.js", cat: "web" },
-  { name: "Node.js / Express", cat: "web" }, { name: "Tailwind CSS", cat: "web" },
-  { name: "Streamlit", cat: "web" }, { name: "C++ / SQL", cat: "web" },
-  { name: "Raspberry Pi 5", cat: "hw" }, { name: "ESP32", cat: "hw" },
-  { name: "24GHz Radar", cat: "hw" }, { name: "Arduino Mega 2560", cat: "hw" },
-  { name: "Adobe Illustrator", cat: "design" }, { name: "Figma", cat: "design" },
-  { name: "Framer", cat: "design" }, { name: "n8n Automation", cat: "ai" }
-];
+      // =====================================================================
+      // SLIDE RENDERERS (1 TO 10)
+      // =====================================================================
+      function renderSlide1() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div class="badge badge-amber">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
+              'VERIFIED 2026 TELEMETRY' +
+            '</div>' +
+            '<h1 class="slide-h1">Your 2026<br><span class="gradient-text">Gemini Wrapped</span></h1>' +
+            '<p style="font-size: 13px; color: var(--text-secondary);">' +
+              '<strong style="color: #fff;">S Leharin Nisha</strong> • B.Tech CSE (AMET | NIAT Hyderabad)' +
+            '</p>' +
+            '<div class="card cyan-glow">' +
+              '<div class="eyebrow">2026 AI ARCHETYPE</div>' +
+              '<h2 class="slide-h2" style="margin: 6px 0 8px;">The Full-Stack Hardware-to-Pixel Builder</h2>' +
+              '<p style="font-size: 12.5px; color: var(--text-secondary);">' +
+                'Most builders stay in one lane. In 2026, you won <strong style="color: #fff;">Student of the Year</strong> in your 1st year, wired <strong style="color: var(--cyan);">24GHz mmWave radars</strong> to ESP32s &amp; YOLOv8n, founded <strong style="color: var(--amber);">Tarqivi</strong>, applied to Y Combinator, sculpted 1:64 F1 cars, and drafted a Tamil/Tanglish thriller screenplay.' +
+              '</p>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="card amber-glow">' +
+                '<div class="eyebrow amber">1ST YEAR HONOUR</div>' +
+                '<div style="font-size: 15px; font-weight: 800; margin-top: 4px;">Student of the Year</div>' +
+                '<div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">AMET at NIAT Hyderabad</div>' +
+              '</div>' +
+              '<div class="card cyan-glow">' +
+                '<div class="eyebrow">MAKERS CONCLAVE</div>' +
+                '<div style="font-size: 15px; font-weight: 800; margin-top: 4px;">2nd Place (48/50)</div>' +
+                '<div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">GhostTrack AI Vision</div>' +
+              '</div>' +
+              '<div class="card">' +
+                '<div class="eyebrow">ACADEMIC SURGE</div>' +
+                '<div style="font-size: 15px; font-weight: 800; margin-top: 4px;">9.0 CGPA (Sem 2)</div>' +
+                '<div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Up from 8.8 in Sem 1</div>' +
+              '</div>' +
+              '<div class="card">' +
+                '<div class="eyebrow amber">STARTUP FOUNDED</div>' +
+                '<div style="font-size: 15px; font-weight: 800; margin-top: 4px;">Tarqivi (9 Services)</div>' +
+                '<div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Design, Web &amp; AI Studio</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
 
-const slides = Array.from(document.querySelectorAll('.slide'));
-let current = 0;
-let playing = true;
-let progress = 0;
+      function renderSlide2() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow amber">2026 PODIUM &amp; RECOGNITION</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">Headline Honours &amp; Awards</h2>' +
+            '</div>' +
+            '<div class="card amber-glow">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<span class="badge badge-amber">HEADLINE AWARD • 1ST YEAR</span>' +
+                '<span style="font-family:var(--font-mono); font-size:11px; color:var(--amber);">2026</span>' +
+              '</div>' +
+              '<h3 style="font-size: 17px; font-weight: 800; margin-top: 8px;">Student of the Year — AMET at NIAT Hyderabad</h3>' +
+              '<p style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Awarded Student of the Year in your very first year at NIAT Hyderabad for standout academic excellence, hackathons, hardware builds, and student leadership.' +
+              '</p>' +
+            '</div>' +
+            '<div class="card cyan-glow">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<span class="badge badge-cyan">2ND PLACE • SCORE 48/50</span>' +
+                '<span style="font-family:var(--font-mono); font-size:11px; color:var(--cyan);">TOP 10 FINALIST</span>' +
+              '</div>' +
+              '<h3 style="font-size: 16px; font-weight: 800; margin-top: 8px;">NIAT Makers Conclave (Hyderabad) — GhostTrack</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Built and demonstrated an AI Blind-Spot Information System for heavy commercial vehicles, scoring 48/50 for 2nd place overall.' +
+              '</p>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<span class="badge badge-cyan">#8 GALLERY RANK</span>' +
+                '<span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">DEVPOST</span>' +
+              '</div>' +
+              '<h3 style="font-size: 15px; font-weight: 800; margin-top: 6px;">Velow AI — Devpost GIC 2030 AI Challenge</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Rebranded from AuraFlow AI and placed 8th in the global gallery with your Llama 3.3-70B market intelligence platform.' +
+              '</p>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<span class="badge badge-amber">YC APPLICATION • NOV 2026</span>' +
+                '<span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">TEAM VECTRA</span>' +
+              '</div>' +
+              '<h3 style="font-size: 15px; font-weight: 800; margin-top: 6px;">MemoDrop — Y Combinator Submission</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Competed at TakeOver’26 &amp; iQOO Hackathon Chennai City Battle before submitting MemoDrop to Y Combinator in November 2026.' +
+              '</p>' +
+            '</div>' +
+          '</div>';
+      }
 
-function init() {
-  const progRow = document.getElementById('progressRow');
-  const pillRow = document.getElementById('pillRow');
-  slides.forEach((s, idx) => {
-    const seg = document.createElement('div');
-    seg.className = 'prog-seg';
-    seg.innerHTML = `<div class="prog-fill" id="pf-${idx}"></div>`;
-    seg.onclick = () => goTo(idx);
-    progRow.appendChild(seg);
+      function renderSlide3() {
+        var is2026 = ghostTrackMode === '2026';
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow">FLAGSHIP HARDWARE + EDGE VISION</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">GhostTrack Blind-Spot AI</h2>' +
+            '</div>' +
+            '<div class="seg-toggle">' +
+              '<button type="button" class="seg-btn ' + (is2026 ? 'active-cyan' : '') + '" id="gt2026Btn">2026 Podium Build (48/50)</button>' +
+              '<button type="button" class="seg-btn ' + (!is2026 ? 'active-amber' : '') + '" id="gt2027Btn">2027 Upgrade Roadmap</button>' +
+            '</div>' +
+            (is2026 ? (
+              '<div class="card cyan-glow" style="display:flex; flex-direction:column; gap:10px;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<span class="badge badge-cyan">DEPLOYED PROTOTYPE</span>' +
+                  '<span style="font-family:var(--font-mono); font-size:11px; color:var(--cyan);">NIAT HYDERABAD</span>' +
+                '</div>' +
+                '<h3 style="font-size: 16px; font-weight: 800;">Heavy Commercial Vehicle Blind-Spot System</h3>' +
+                '<p style="font-size: 12.5px; color: var(--text-secondary);">' +
+                  'Sensor-fusion architecture combining mmWave radar detection with real-time computer vision to eliminate blind-spot collisions for trucks and buses.' +
+                '</p>' +
+                '<div class="pill-grid">' +
+                  '<span class="tech-pill">24GHz mmWave Radar</span>' +
+                  '<span class="tech-pill">ESP32</span>' +
+                  '<span class="tech-pill">CMOS Camera</span>' +
+                  '<span class="tech-pill">Raspberry Pi 5</span>' +
+                  '<span class="tech-pill">YOLOv8n-pose</span>' +
+                  '<span class="tech-pill">48/50 Conclave Score</span>' +
+                '</div>' +
+              '</div>'
+            ) : (
+              '<div class="card amber-glow" style="display:flex; flex-direction:column; gap:10px;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<span class="badge badge-amber">NEXT-GEN V2.0 SPEC</span>' +
+                  '<span style="font-family:var(--font-mono); font-size:11px; color:var(--amber);">2027 QUEUE</span>' +
+                '</div>' +
+                '<h3 style="font-size: 16px; font-weight: 800;">60GHz Radar + 160° FOV + Driver App</h3>' +
+                '<p style="font-size: 12.5px; color: var(--text-secondary);">' +
+                  'Upgrading range resolution, wide-angle peripheral tracking, and real-time cabin telemetry alerts for fleet and commercial drivers.' +
+                '</p>' +
+                '<div class="pill-grid">' +
+                  '<span class="tech-pill">60GHz High-Res Radar</span>' +
+                  '<span class="tech-pill">160° FOV USB Camera</span>' +
+                  '<span class="tech-pill">Companion Driver App</span>' +
+                  '<span class="tech-pill">Real-Time Proximity Alerts</span>' +
+                '</div>' +
+              '</div>'
+            )) +
+            '<div class="card">' +
+              '<div class="eyebrow">HOW IT WORKS</div>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">' +
+                '1. <strong style="color:#fff;">ESP32 + Radar</strong> continuously scans lateral blind zones for approaching objects.<br>' +
+                '2. <strong style="color:#fff;">Raspberry Pi 5 + YOLOv8n</strong> classifies vulnerable road users &amp; vehicles in real time.<br>' +
+                '3. <strong style="color:#fff;">Multi-stage alerts</strong> trigger instant visual &amp; audio warnings before lane changes.' +
+              '</p>' +
+            '</div>' +
+          '</div>';
+      }
 
-    const pill = document.createElement('button');
-    pill.className = 'pill' + (idx === 0 ? ' active' : '');
-    pill.textContent = s.dataset.title;
-    pill.onclick = () => goTo(idx);
-    pillRow.appendChild(pill);
-  });
+      function renderSlide4() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow amber">STARTUP, HACKATHONS &amp; DESIGN STREAK</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">Tarqivi &amp; Flagship Builds</h2>' +
+            '</div>' +
+            '<div class="card amber-glow">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<span class="badge badge-amber">YOUR STARTUP • 9 SERVICES</span>' +
+                '<button type="button" class="ctrl-btn" id="toggleTarqiviBtn" style="padding:4px 8px; font-size:10px;">' +
+                  (tarqiviExpanded ? 'Hide 9 Services' : 'Show 9 Services') +
+                '</button>' +
+              '</div>' +
+              '<h3 style="font-size: 16px; font-weight: 800; margin-top: 6px;">Tarqivi — Design, Web &amp; AI Automation Studio</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Founded your own startup offering 9 specialized services across product design, full-stack web engineering, and AI automation.' +
+              '</p>' +
+              (tarqiviExpanded ? (
+                '<div class="pill-grid" style="margin-top: 10px;">' +
+                  TARQIVI_SERVICES.map(function (s) {
+                    return '<span class="tech-pill">' + s + '</span>';
+                  }).join('') +
+                '</div>'
+              ) : '') +
+            '</div>' +
+            '<div class="card cyan-glow">' +
+              '<div class="eyebrow">AI WORKSPACES</div>' +
+              '<h3 style="font-size: 15px; font-weight: 800; margin-top: 4px;">MemoDrop (Team Vectra) &amp; Velow AI</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                '• <strong style="color:#fff;">MemoDrop:</strong> FastAPI, React, Groq, Whisper &amp; pgvector workspace (TakeOver’26, iQOO Hackathon, Nov YC App).<br>' +
+                '• <strong style="color:#fff;">Velow AI:</strong> React + FastAPI + Llama 3.3-70B research engine (#8 Devpost GIC 2030).' +
+              '</p>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="eyebrow amber">UI/UX &amp; PRODUCT DESIGN STREAK</div>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">' +
+                '• <strong style="color:#fff;">2-Month UI/UX Design &amp; Research Internship:</strong> A/B testing, WCAG audits &amp; usability testing.<br>' +
+                '• <strong style="color:#fff;">BoatiGo &amp; 2nd Booking App:</strong> Manual BoatiGo mobile UX flow + Earnings Analytics Dashboard &amp; Add Offline / Walk-in Booking Flow.<br>' +
+                '• <strong style="color:#fff;">Restaurant Rebrand:</strong> Full brand identity pivot from soup to in-house cooked pasta.' +
+              '</p>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="eyebrow">AGENTS &amp; HACKATHON SUBMISSIONS</div>' +
+              '<div class="pill-grid" style="margin-top: 6px;">' +
+                '<span class="tech-pill">Mom-Mode Productivity (GitHub)</span>' +
+                '<span class="tech-pill">Jarvis claw v2.0</span>' +
+                '<span class="tech-pill">RecovAI (Razorpay Buildathon)</span>' +
+                '<span class="tech-pill">NeerAI (SIH 2026)</span>' +
+                '<span class="tech-pill">FloatChat (ORION 1.0)</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
 
-  document.getElementById('scriptContainer').textContent = TANG_STORY;
-  document.getElementById('modalScriptContainer').textContent = TANG_STORY;
-  filterStack('all', document.querySelector('#stackWrap').previousElementSibling.firstElementChild);
-  updateUI();
-}
+      function renderSlide5() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow">VERIFIED LAUNCHES, OPEN SOURCE &amp; LEADERSHIP</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">Shipped Web, GSoC &amp; Talks</h2>' +
+            '</div>' +
+            '<div class="card cyan-glow">' +
+              '<div class="badge badge-cyan">PRODUCTION WEB &amp; BRANDING</div>' +
+              '<h3 style="font-size: 15px; font-weight: 800; margin-top: 6px;">Nolita Web, sb_enterprises &amp; WeFixBug</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                '• <strong style="color:#fff;">Nolita Web (nolita-web.onrender.com):</strong> Direct table reservation engine with UPI deposit locks &amp; local SEO pitched to Chennai cafes including The Brew Room.<br>' +
+                '• <strong style="color:#fff;">sb_enterprises:</strong> Deployed client web application.<br>' +
+                '• <strong style="color:#fff;">WeFixBug:</strong> Designed logo, favicon &amp; full cybersecurity brand style guide.' +
+              '</p>' +
+            '</div>' +
+            '<div class="card amber-glow">' +
+              '<div class="badge badge-amber">OPEN SOURCE • MARCH 2026</div>' +
+              '<h3 style="font-size: 15px; font-weight: 800; margin-top: 6px;">GSoC 2026 Proposal &amp; pocketpy 2.1.8</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Compiled <strong style="color:#fff;">pocketpy 2.1.8</strong> directly from C++ source and submitted a Google Summer of Code 2026 proposal.' +
+              '</p>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="card">' +
+                '<div class="eyebrow">LIVE PODCAST HOST</div>' +
+                '<div style="font-size: 13.5px; font-weight: 800; margin-top: 4px;">Zoho SDE Interview</div>' +
+                '<p style="font-size: 11.5px; color: var(--text-secondary); margin-top: 4px;">' +
+                  'Hosted a live student podcast dissecting Codeforces &amp; LeetCode competitive programming strategies.' +
+                '</p>' +
+              '</div>' +
+              '<div class="card">' +
+                '<div class="eyebrow amber">WORKSHOP INSTRUCTOR</div>' +
+                '<div style="font-size: 13.5px; font-weight: 800; margin-top: 4px;">MBA Gemini Gems</div>' +
+                '<p style="font-size: 11.5px; color: var(--text-secondary); margin-top: 4px;">' +
+                  'Led a hands-on session for MBA students building a Shipping &amp; Logistics Assistant Gem.' +
+                '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="eyebrow">PORTFOLIO IN PROGRESS</div>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Started crafting your interactive personal portfolio in <strong style="color:#fff;">Framer</strong> in December 2026.' +
+              '</p>' +
+            '</div>' +
+          '</div>';
+      }
 
-function updateUI() {
-  slides.forEach((s, i) => s.classList.toggle('active', i === current));
-  document.querySelectorAll('.pill').forEach((p, i) => p.classList.toggle('active', i === current));
-  slides.forEach((_, i) => {
-    const pf = document.getElementById(`pf-${i}`);
-    if (i < current) pf.style.width = '100%';
-    else if (i > current) pf.style.width = '0%';
-    else pf.style.width = progress + '%';
-  });
-  document.getElementById('counter').textContent = `${String(current + 1).padStart(2, '0')} / ${slides.length}`;
-}
+      function renderSlide6() {
+        var cats = ['All', 'AI & Backend', 'Frontend & Web', 'Hardware & Edge', 'Design & Craft'];
+        var filtered = stackFilter === 'All'
+          ? STACK_ITEMS
+          : STACK_ITEMS.filter(function (i) { return i.cat === stackFilter; });
 
-function goTo(idx) {
-  current = (idx + slides.length) % slides.length;
-  progress = 0;
-  if (current === 7) {
-    playing = false;
-    document.getElementById('playBtn').textContent = 'Play';
-  }
-  updateUI();
-}
-function nextSlide() { goTo(current + 1); }
-function prevSlide() { goTo(current - 1); }
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow">24 TOOLS ACROSS 4 DISCIPLINES</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">Tech &amp; Design Stack Matrix</h2>' +
+            '</div>' +
+            '<div class="pill-grid">' +
+              cats.map(function (c) {
+                var active = stackFilter === c;
+                return '<button type="button" class="chap-pill ' + (active ? 'active' : '') + '" data-stack-cat="' + c + '">' + c + '</button>';
+              }).join('') +
+            '</div>' +
+            '<div class="grid-2">' +
+              filtered.map(function (item) {
+                var isHwOrDesign = item.cat === 'Hardware & Edge' || item.cat === 'Design & Craft';
+                return '' +
+                  '<div class="card" style="padding: 10px 12px;">' +
+                    '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                      '<strong style="font-size: 13px;">' + item.name + '</strong>' +
+                      '<span class="badge ' + (isHwOrDesign ? 'badge-amber' : 'badge-cyan') + '">' + item.role + '</span>' +
+                    '</div>' +
+                    '<div style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-top:4px;">' + item.cat + '</div>' +
+                  '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+      }
 
-function togglePlay() {
-  playing = !playing;
-  document.getElementById('playBtn').textContent = playing ? 'Pause' : 'Play';
-}
+      function renderSlide7() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow amber">B.TECH CSE • AMET | NIAT</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">Academics &amp; Competitive Coding</h2>' +
+            '</div>' +
+            '<div class="card cyan-glow">' +
+              '<div class="eyebrow">CGPA PROGRESSION</div>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">' +
+                '<div style="background:var(--bg-void); border:1px solid var(--border-subtle); border-radius:12px; padding:12px;">' +
+                  '<div style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">SEMESTER 1</div>' +
+                  '<div style="font-size:26px; font-weight:800; color:var(--text-primary); margin-top:2px;">8.80</div>' +
+                  '<div style="height:6px; background:rgba(255,255,255,0.1); border-radius:99px; margin-top:8px; overflow:hidden;">' +
+                    '<div style="width:88%; height:100%; background:var(--cyan);"></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="background:var(--bg-void); border:1px solid var(--amber-border); border-radius:12px; padding:12px;">' +
+                  '<div style="font-family:var(--font-mono); font-size:10px; color:var(--amber);">SEMESTER 2 (+0.20)</div>' +
+                  '<div style="font-size:26px; font-weight:800; color:var(--amber); margin-top:2px;">9.00</div>' +
+                  '<div style="height:6px; background:rgba(255,255,255,0.1); border-radius:99px; margin-top:8px; overflow:hidden;">' +
+                    '<div style="width:90%; height:100%; background:var(--amber);"></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="eyebrow">ICPC PREP &amp; PROBLEM SOLVING</div>' +
+              '<h3 style="font-size: 15px; font-weight: 800; margin-top: 4px;">80+ Python Problems &amp; C++ DSA Patterns</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Structured competitive programming grind across core algorithmic patterns:' +
+              '</p>' +
+              '<div class="pill-grid" style="margin-top: 8px;">' +
+                '<span class="tech-pill">Arrays &amp; Prefix Sums</span>' +
+                '<span class="tech-pill">Sliding Window</span>' +
+                '<span class="tech-pill">Two-Pointer</span>' +
+                '<span class="tech-pill">Merge Sort</span>' +
+                '<span class="tech-pill">Dynamic Programming (DP)</span>' +
+                '<span class="tech-pill">Python &amp; C++</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card amber-glow">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                '<span class="eyebrow amber">NLP BENCHMARK</span>' +
+                '<span class="badge badge-amber">95 / 100 SCORE</span>' +
+              '</div>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">' +
+                'Scored <strong style="color:#fff;">95/100</strong> on sentiment classification evaluation while balancing full-stack and hardware sprints.' +
+              '</p>' +
+            '</div>' +
+          '</div>';
+      }
 
-setInterval(() => {
-  if (!playing) return;
-  progress += 1.5;
-  if (progress >= 100) {
-    if (current < slides.length - 1) goTo(current + 1);
-    else { playing = false; document.getElementById('playBtn').textContent = 'Replay'; }
-  } else {
-    const pf = document.getElementById(`pf-${current}`);
-    if (pf) pf.style.width = progress + '%';
-  }
-}, 100);
+      function renderSlide8() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+              '<div>' +
+                '<div class="eyebrow amber">SHORT FILM STORY (IN PROGRESS)</div>' +
+                '<h2 class="slide-h2" style="margin-top: 2px;">Filmmaking &amp; Tanglish Script</h2>' +
+              '</div>' +
+              '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+                '<button type="button" class="ctrl-btn" id="expandScriptBtn">Expand</button>' +
+                '<button type="button" class="btn-amber" id="copyScriptBtn">Copy Script</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="script-box">' +
+              TANGLISH_STORY.map(function (sec) {
+                return '' +
+                  '<div class="script-sec">' +
+                    '<div class="script-heading">' + sec.heading + '</div>' +
+                    '<div class="script-body">' + sec.body + '</div>' +
+                  '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+      }
 
-function setGT(year) {
-  document.getElementById('gt2026').style.display = year === '2026' ? 'grid' : 'none';
-  document.getElementById('gt2027').style.display = year === '2027' ? 'grid' : 'none';
-  document.getElementById('gt2026Btn').classList.toggle('active', year === '2026');
-  document.getElementById('gt2027Btn').classList.toggle('active', year === '2027');
-}
+      function renderSlide9() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow">OFF-SCREEN CRAFT, WELLNESS &amp; RITUALS</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">Side Quests, Craft &amp; Daily Fuel</h2>' +
+            '</div>' +
+            '<div class="card amber-glow">' +
+              '<div class="eyebrow amber">MOLDED CLAY SCULPTING</div>' +
+              '<h3 style="font-size: 15px; font-weight: 800; margin-top: 4px;">1:64 F1 Miniatures &amp; Anime Keychains</h3>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Hand-sculpted a <strong style="color:#fff;">1:64 Ferrari SF-25 (#16)</strong>, a merged <strong style="color:#fff;">Senna (#12) × Leclerc (#16)</strong> helmet, a <em>Demon Slayer</em> Nichirin katana, and a Hanafuda earring + Giyu mask keychain.' +
+              '</p>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="card">' +
+                '<div class="eyebrow">VISUAL ART &amp; POETRY</div>' +
+                '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                  'Elemental water-and-fire hands in brush pens &amp; watercolors, Pinup digital sketching, occasional poetry, and your May 2026 <strong style="color:#fff;">wolf cut</strong> era.' +
+                '</p>' +
+              '</div>' +
+              '<div class="card cyan-glow">' +
+                '<div class="eyebrow">WELLNESS MILESTONE</div>' +
+                '<div style="font-size: 16px; font-weight: 800; margin-top: 4px;">57.8 → 55.9 kg</div>' +
+                '<p style="font-size: 11.5px; color: var(--text-secondary); margin-top: 4px;">' +
+                  'Hit your 0.5 kg/week target with 60-minute Samsung Health daily active goals.' +
+                '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="eyebrow amber">COFFEE &amp; CODING RITUALS</div>' +
+              '<p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">' +
+                'Powered by homemade <strong style="color:#fff;">sugar-free muddled orange espressos</strong>, <strong style="color:#fff;">honey-whipped coffee</strong>, and exactly <strong style="color:var(--cyan);">2 pieces of Orbit / Center Fresh</strong> per coding session.' +
+              '</p>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="eyebrow">TOP FANDOMS, BOOKS &amp; CINEMA</div>' +
+              '<div class="pill-grid" style="margin-top: 6px;">' +
+                '<span class="tech-pill">Charles Leclerc #16</span>' +
+                '<span class="tech-pill">Ayrton Senna #12</span>' +
+                '<span class="tech-pill">Demon Slayer</span>' +
+                '<span class="tech-pill">A Thousand Splendid Suns</span>' +
+                '<span class="tech-pill">The Alchemist</span>' +
+                '<span class="tech-pill">Tamil &amp; Malayalam Movies</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
 
-function filterStack(cat, btn) {
-  btn.parentElement.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const wrap = document.getElementById('stackWrap');
-  wrap.innerHTML = STACK
-    .filter(item => cat === 'all' || item.cat === cat)
-    .map(item => `<div class="chip">${item.name}</div>`)
-    .join('');
-}
+      function renderSlide10() {
+        return '' +
+          '<div class="slide-content">' +
+            '<div>' +
+              '<div class="eyebrow">ALREADY IN MOTION</div>' +
+              '<h2 class="slide-h2" style="margin-top: 4px;">2027 Queue &amp; Telemetry Receipt</h2>' +
+            '</div>' +
+            '<div class="card" style="display:flex; flex-direction:column; gap:8px;">' +
+              '<div class="eyebrow amber">INTERACTIVE 2027 ROADMAP</div>' +
+              QUEUE_ITEMS.map(function (q, i) {
+                return '' +
+                  '<label style="display:flex; align-items:flex-start; gap:10px; padding:8px; border-radius:10px; background:var(--bg-void); border:1px solid var(--border-subtle); cursor:pointer;">' +
+                    '<input type="checkbox" data-q-idx="' + i + '" ' + (q.done ? 'checked' : '') + ' style="margin-top:3px; accent-color:#00BFFF; width:15px; height:15px;" />' +
+                    '<div>' +
+                      '<div style="font-size:12.5px; font-weight:700; ' + (q.done ? 'text-decoration:line-through; color:var(--text-muted);' : 'color:#fff;') + '">' + q.title + '</div>' +
+                      '<div style="font-size:11px; color:var(--text-secondary);">' + q.sub + '</div>' +
+                    '</div>' +
+                  '</label>';
+              }).join('') +
+            '</div>' +
+            '<div class="receipt-paper">' +
+              '<div style="text-align:center; font-weight:800; font-size:13px; border-bottom:1px dashed #111318; padding-bottom:6px; margin-bottom:6px;">' +
+                '2026 GEMINI WRAPPED RECEIPT<br><span style="font-size:10px; font-weight:600;">S LEHARIN NISHA • AMET | NIAT HYD</span>' +
+              '</div>' +
+              '<div class="receipt-row"><span>HONOUR #1</span><strong>Student of the Year (1st Yr)</strong></div>' +
+              '<div class="receipt-row"><span>CONCLAVE</span><strong>GhostTrack 2nd (48/50)</strong></div>' +
+              '<div class="receipt-row"><span>STARTUP</span><strong>Tarqivi (9 Services)</strong></div>' +
+              '<div class="receipt-row"><span>AI / YC</span><strong>MemoDrop (YC) • Velow (#8)</strong></div>' +
+              '<div class="receipt-row"><span>WEB / OSS</span><strong>Nolita • pocketpy • Zoho Pod</strong></div>' +
+              '<div class="receipt-row"><span>CGPA / DSA</span><strong>8.8 → 9.0 • 80+ Problems</strong></div>' +
+              '<div class="receipt-row"><span>CRAFT / FIT</span><strong>1:64 SF-25 • 57.8→55.9 kg</strong></div>' +
+              '<div class="receipt-row"><span>FUEL</span><strong>Orange Espresso + 2x Orbit</strong></div>' +
+            '</div>' +
+            '<button type="button" class="btn-primary" id="copyReceiptBtn" style="width:100%;">Copy 2026 Receipt</button>' +
+          '</div>';
+      }
 
-function openModal() {
-  playing = false;
-  document.getElementById('playBtn').textContent = 'Play';
-  document.getElementById('scriptModal').classList.add('open');
-}
-function closeModal() {
-  document.getElementById('scriptModal').classList.remove('open');
-}
+      // =====================================================================
+      // NAVIGATION & EVENT WIRING
+      // =====================================================================
+      function updateChrome() {
+        headerKicker.textContent = SLIDE_META[currentIdx].kicker;
+        slideCounter.textContent = String(currentIdx + 1).padStart(2, '0') + ' / 10';
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.textContent = currentIdx === SLIDE_META.length - 1 ? 'Done ✓' : 'Next ›';
 
-function copyScript() {
-  navigator.clipboard.writeText(TANG_STORY);
-  const btn = document.getElementById('copyScriptBtn');
-  btn.textContent = 'Copied!';
-  setTimeout(() => btn.textContent = 'Copy Exact Script', 1800);
-}
+        var pills = chapterStrip.querySelectorAll('.chap-pill');
+        pills.forEach(function (pill, idx) {
+          if (idx === currentIdx) {
+            pill.classList.add('active');
+            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else {
+            pill.classList.remove('active');
+          }
+        });
 
-function copyReceipt() {
-  const txt = document.getElementById('receiptBox').innerText;
-  navigator.clipboard.writeText(txt);
-  const btn = document.getElementById('copyReceiptBtn');
-  btn.textContent = 'Receipt Copied!';
-  setTimeout(() => btn.textContent = 'Copy Receipt to Clipboard', 1800);
-}
+        progressFills.forEach(function (fill, idx) {
+          if (idx < currentIdx) fill.style.width = '100%';
+          else if (idx > currentIdx) fill.style.width = '0%';
+          else fill.style.width = Math.min(100, Math.max(8, progressPct)) + '%';
+        });
+      }
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') nextSlide();
-  if (e.key === 'ArrowLeft') prevSlide();
-  if (e.key === 'Escape') closeModal();
-});
+      function bindSlideInteractions() {
+        // Slide 3 GhostTrack toggle
+        var gt2026 = document.getElementById('gt2026Btn');
+        var gt2027 = document.getElementById('gt2027Btn');
+        if (gt2026 && gt2027) {
+          gt2026.addEventListener('click', function () {
+            ghostTrackMode = '2026';
+            renderCurrentSlide();
+          });
+          gt2027.addEventListener('click', function () {
+            ghostTrackMode = '2027';
+            renderCurrentSlide();
+          });
+        }
 
-init();
-</script>
+        // Slide 4 Tarqivi 9-services toggle
+        var toggleTarqivi = document.getElementById('toggleTarqiviBtn');
+        if (toggleTarqivi) {
+          toggleTarqivi.addEventListener('click', function () {
+            tarqiviExpanded = !tarqiviExpanded;
+            renderCurrentSlide();
+          });
+        }
+
+        // Slide 6 Stack filter pills
+        var stackBtns = viewport.querySelectorAll('[data-stack-cat]');
+        stackBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            stackFilter = btn.getAttribute('data-stack-cat');
+            renderCurrentSlide();
+          });
+        });
+
+        // Slide 8 Script Copy & Full-Screen Reader
+        var copyScriptBtn = document.getElementById('copyScriptBtn');
+        var expandScriptBtn = document.getElementById('expandScriptBtn');
+        if (copyScriptBtn) {
+          copyScriptBtn.addEventListener('click', function () {
+            copyTextSafe(getFullScriptText(), 'Full Tanglish Script Copied!');
+          });
+        }
+        if (expandScriptBtn) {
+          expandScriptBtn.addEventListener('click', function () {
+            modalScriptContent.innerHTML = TANGLISH_STORY.map(function (sec) {
+              return '' +
+                '<div class="card">' +
+                  '<div class="script-heading">' + sec.heading + '</div>' +
+                  '<div class="script-body">' + sec.body + '</div>' +
+                '</div>';
+            }).join('');
+            scriptModal.classList.add('open');
+          });
+        }
+
+        // Slide 10 Checklist & Copy Receipt
+        var qBoxes = viewport.querySelectorAll('[data-q-idx]');
+        qBoxes.forEach(function (box) {
+          box.addEventListener('change', function () {
+            var qIdx = parseInt(box.getAttribute('data-q-idx'), 10);
+            QUEUE_ITEMS[qIdx].done = box.checked;
+            renderCurrentSlide();
+          });
+        });
+
+        var copyReceiptBtn = document.getElementById('copyReceiptBtn');
+        if (copyReceiptBtn) {
+          copyReceiptBtn.addEventListener('click', function () {
+            var receipt =
+              '====================================\n' +
+              '   2026 GEMINI WRAPPED RECEIPT\n' +
+              '   S LEHARIN NISHA • AMET | NIAT HYD\n' +
+              '====================================\n' +
+              'ARCHETYPE : Full-Stack Hardware-to-Pixel Builder\n' +
+              'HONOUR #1 : Student of the Year (1st Year)\n' +
+              'CONCLAVE  : GhostTrack — 2nd Place (48/50)\n' +
+              'STARTUP   : Tarqivi (9 Services)\n' +
+              'TOP APPS  : MemoDrop (YC Nov 2026), Velow AI (#8 GIC 2030)\n' +
+              'WEB / OSS : Nolita Web, sb_enterprises, WeFixBug, pocketpy 2.1.8\n' +
+              'ACADEMICS : 8.8 -> 9.0 CGPA • 80+ Python/C++ DSA\n' +
+              'SIDE LORE : 1:64 Ferrari SF-25 #16 Clay • 57.8->55.9 kg\n' +
+              'FUEL      : Sugar-free Orange Espresso + 2x Orbit\n' +
+              '2027 NEXT : IITM BS ML • Neosapien • GhostTrack 60GHz\n' +
+              '====================================';
+            copyTextSafe(receipt, '2026 Telemetry Receipt Copied!');
+          });
+        }
+      }
+
+      function renderCurrentSlide() {
+        var html = '';
+        switch (currentIdx) {
+          case 0: html = renderSlide1(); break;
+          case 1: html = renderSlide2(); break;
+          case 2: html = renderSlide3(); break;
+          case 3: html = renderSlide4(); break;
+          case 4: html = renderSlide5(); break;
+          case 5: html = renderSlide6(); break;
+          case 6: html = renderSlide7(); break;
+          case 7: html = renderSlide8(); break;
+          case 8: html = renderSlide9(); break;
+          case 9: html = renderSlide10(); break;
+        }
+        viewport.innerHTML = html;
+        viewport.scrollTop = 0;
+        updateChrome();
+        bindSlideInteractions();
+      }
+
+      function goToSlide(idx) {
+        if (idx < 0) idx = 0;
+        if (idx >= SLIDE_META.length) idx = SLIDE_META.length - 1;
+        currentIdx = idx;
+        progressPct = 0;
+        lastTime = Date.now();
+        renderCurrentSlide();
+      }
+
+      // Controls
+      prevBtn.addEventListener('click', function () {
+        if (currentIdx > 0) goToSlide(currentIdx - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (currentIdx < SLIDE_META.length - 1) goToSlide(currentIdx + 1);
+      });
+
+      playPauseBtn.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        playPauseText.textContent = isPlaying ? 'Pause' : 'Play';
+        lastTime = Date.now();
+      });
+
+      document.getElementById('closeScriptModalBtn').addEventListener('click', function () {
+        scriptModal.classList.remove('open');
+      });
+
+      document.getElementById('modalCopyScriptBtn').addEventListener('click', function () {
+        copyTextSafe(getFullScriptText(), 'Full Tanglish Script Copied!');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          if (currentIdx < SLIDE_META.length - 1) goToSlide(currentIdx + 1);
+        } else if (e.key === 'ArrowLeft') {
+          if (currentIdx > 0) goToSlide(currentIdx - 1);
+        } else if (e.key === 'Escape') {
+          scriptModal.classList.remove('open');
+        }
+      });
+
+      // Auto-Advance Timer (automatically pauses on Slide 8 Script Reader or while modal is open)
+      setInterval(function () {
+        var isScriptSlide = currentIdx === 7;
+        var isModalOpen = scriptModal.classList.contains('open');
+        if (!isPlaying || isScriptSlide || isModalOpen) {
+          lastTime = Date.now();
+          return;
+        }
+        var now = Date.now();
+        var delta = now - lastTime;
+        lastTime = now;
+        progressPct += (delta / SLIDE_MS) * 100;
+        if (progressPct >= 100) {
+          if (currentIdx < SLIDE_META.length - 1) {
+            goToSlide(currentIdx + 1);
+          } else {
+            progressPct = 100;
+            isPlaying = false;
+            playPauseText.textContent = 'Play';
+            updateChrome();
+          }
+        } else {
+          updateChrome();
+        }
+      }, 120);
+
+      // Initial render
+      renderCurrentSlide();
+    });
+  </script>
 </body>
 </html>
