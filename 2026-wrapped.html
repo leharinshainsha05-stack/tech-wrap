@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 Gemini Wrapped — S Leharin Nisha</title>
+<style>
+  :root {
+    --bg: #07070b;
+    --surface: #111119;
+    --surface-2: #181824;
+    --border: rgba(255,255,255,0.1);
+    --text: #f5f5f7;
+    --muted: #9ca3af;
+    --cyan: #00bfff;
+    --amber: #ff7e00;
+    --violet: #a855f7;
+    --emerald: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .shell {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s ease;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), #0284c7);
+    color: #031018;
+    border: none;
+  }
+  .progress-row {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+  }
+  .prog-seg {
+    height: 4px;
+    background: rgba(255,255,255,0.14);
+    border-radius: 99px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--amber));
+    transition: width 0.1s linear;
+  }
+  .pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill {
+    white-space: nowrap;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: rgba(0,191,255,0.14);
+    color: var(--cyan);
+    border-color: var(--cyan);
+  }
+  .card {
+    background: linear-gradient(165deg, #13131f 0%, #0b0b12 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px;
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    position: relative;
+    overflow: hidden;
+  }
+  .slide { display: none; animation: fadeIn 0.28s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(26px, 4.5vw, 38px);
+    line-height: 1.12;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(21px, 3.6vw, 29px);
+    line-height: 1.18;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .grad {
+    background: linear-gradient(90deg, var(--cyan), #60a5fa, var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+  }
+  .box h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #fff;
+  }
+  .box p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(0,191,255,0.14);
+    color: var(--cyan);
+    margin-bottom: 7px;
+  }
+  .tag.amber { background: rgba(255,126,0,0.16); color: var(--amber); }
+  .tag.green { background: rgba(16,185,129,0.16); color: var(--emerald); }
+  .stat-big {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1.1;
+  }
+  .toggle-row {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+  .toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle-btn.active {
+    background: var(--cyan);
+    color: #031018;
+  }
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .script-box {
+    background: #0a0a10;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    max-height: 310px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #e5e7eb;
+    white-space: pre-wrap;
+  }
+  .script-box h4 {
+    color: var(--amber);
+    font-size: 13px;
+    margin: 12px 0 4px;
+  }
+  .script-box h4:first-child { margin-top: 0; }
+  .receipt {
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .receipt-line {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #cbd5e1;
+    padding: 5px 0;
+    gap: 10px;
+  }
+  .footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 50;
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    background: #11111a;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    max-width: 720px;
+    width: 100%;
+    padding: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">✦ 2026 GEMINI WRAPPED // S LEHARIN NISHA</div>
+    <div class="controls">
+      <button class="btn" id="playBtn" onclick="togglePlay()">Pause</button>
+      <button class="btn" onclick="goTo(0)">Restart</button>
+    </div>
+  </div>
+
+  <div class="progress-row" id="progressRow"></div>
+  <div class="pills" id="pillRow"></div>
+
+  <div class="card">
+    <!-- SLIDE 0: COVER -->
+    <div class="slide active" data-title="01 Cover">
+      <div class="eyebrow">2026 Year in Review • Chennai → Hyderabad</div>
+      <h1>Your 2026 <span class="grad">Gemini Wrapped</span></h1>
+      <p class="sub">Archetype: <strong>The Full-Stack Hardware-to-Pixel Builder</strong>. From wiring 24GHz radars to ESP32s and winning Student of the Year in 1st Year, to launching Tarqivi and scripting original cinema.</p>
+      <div class="grid-2">
+        <div class="box">
+          <div class="tag amber">Headline Honour</div>
+          <div class="stat-big">Student of the Year</div>
+          <p style="margin-top:6px;">AMET University at NIAT Hyderabad — achieved in your very 1st year.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Academic Jump</div>
+          <div class="stat-big">8.8 → 9.0 CGPA</div>
+          <p style="margin-top:6px;">B.Tech CSE momentum alongside 80+ Python & C++ DSA problems for ICPC prep.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: HEADLINE HONOURS -->
+    <div class="slide" data-title="02 Honours">
+      <div class="eyebrow">Podium & Recognition</div>
+      <h2>Awards & <span class="grad">Breakthrough Wins</span></h2>
+      <p class="sub">Hardware prototypes, national hackathons, and campus leadership that defined 2026.</p>
+      <div class="grid-2">
+        <div class="box">
+          <div class="tag amber">1st Year Champion</div>
+          <h3>Student of the Year — AMET (NIAT Hyd)</h3>
+          <p>Recognized for all-round engineering, design execution, and innovation in Year 1.</p>
+        </div>
+        <div class="box">
+          <div class="tag">NIAT Makers Conclave</div>
+          <h3>2nd Place Overall (48/50) • Top 10 Finalist</h3>
+          <p>Pitched GhostTrack live in Hyderabad with full radar + edge vision hardware.</p>
+        </div>
+        <div class="box">
+          <div class="tag green">Devpost GIC 2030</div>
+          <h3>8th in Gallery — Velow AI</h3>
+          <p>Rebranded from AuraFlow AI; React + FastAPI + Llama 3.3 market research engine.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Founder Milestone</div>
+          <h3>Y Combinator Application (Nov 2026)</h3>
+          <p>Took MemoDrop (Team Vectra) from hackathon MVP to a formal YC submission.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: GHOSTTRACK -->
+    <div class="slide" data-title="03 GhostTrack">
+      <div class="eyebrow">Flagship Hardware + Edge AI</div>
+      <h2><span class="grad">GhostTrack</span> Blind-Spot System</h2>
+      <p class="sub">Heavy commercial vehicle Blind-Spot Information System (BSIS) engineered from scratch.</p>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="gt2026Btn" onclick="setGT('2026')">2026 Podium Build</button>
+        <button class="toggle-btn" id="gt2027Btn" onclick="setGT('2027')">2027 Upgrade Roadmap</button>
+      </div>
+      <div id="gt2026" class="grid-2">
+        <div class="box">
+          <div class="tag">Sensor Fusion</div>
+          <h3>24GHz Radar + CMOS Camera</h3>
+          <p>Real-time proximity detection paired with ESP32 microcontroller telemetry.</p>
+        </div>
+        <div class="box">
+          <div class="tag amber">Edge Vision</div>
+          <h3>Raspberry Pi 5 + YOLOv8n-pose</h3>
+          <p>On-device vulnerable road user detection with 48/50 evaluation score.</p>
+        </div>
+      </div>
+      <div id="gt2027" class="grid-2" style="display:none;">
+        <div class="box">
+          <div class="tag green">Next-Gen Hardware</div>
+          <h3>60GHz Radar + 160° FOV USB Cam</h3>
+          <p>Higher resolution multi-target tracking and wide-angle blind-spot coverage.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Software Ecosystem</div>
+          <h3>Companion Driver App</h3>
+          <p>Dedicated mobile alert & fleet telemetry interface paired with the hardware unit.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: TARQIVI & CLIENT WORK -->
+    <div class="slide" data-title="04 Tarqivi">
+      <div class="eyebrow">Startup & Product Launches</div>
+      <h2><span class="grad">Tarqivi</span> & Real-World Shipping</h2>
+      <p class="sub">Building your 9-service startup alongside production web and brand deliveries.</p>
+      <div class="grid-2">
+        <div class="box">
+          <div class="tag amber">Your Startup</div>
+          <h3>Tarqivi — 9 Core Services</h3>
+          <p>End-to-end UI/UX design, brand identity, web engineering, and AI automation solutions.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Hospitality Tech</div>
+          <h3>Nolita Web (nolita-web.onrender.com)</h3>
+          <p>Mobile table reservation engine with UPI deposit locks & local SEO pitched to Chennai cafes like The Brew Room.</p>
+        </div>
+        <div class="box">
+          <div class="tag green">Production Deploy</div>
+          <h3>sb_enterprises</h3>
+          <p>Full business web application built and deployed in July 2026.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Brand Systems</div>
+          <h3>WeFixBug & In-House Pasta Store</h3>
+          <p>Cybersecurity brand guide/favicon (Jan) + full Illustrator/Figma brand identity for a pasta concept (Sep–Oct).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: AI & HACKATHONS -->
+    <div class="slide" data-title="05 AI Builds">
+      <div class="eyebrow">Agents, RAG & Hackathons</div>
+      <h2>AI Systems & <span class="grad">Hackathon Sprints</span></h2>
+      <p class="sub">Shipping full-stack AI workspaces, payment recovery engines, and CLI agents.</p>
+      <div class="grid-2">
+        <div class="box">
+          <div class="tag">Team Vectra</div>
+          <h3>MemoDrop</h3>
+          <p>FastAPI, React, Groq, Whisper & pgvector workspace built across TakeOver'26 & iQOO Chennai City Battle.</p>
+        </div>
+        <div class="box">
+          <div class="tag amber">Fintech AI</div>
+          <h3>RecovAI — Razorpay Buildathon</h3>
+          <p>6-block automated payment failure recovery engine with live Streamlit benchmark dashboard.</p>
+        </div>
+        <div class="box">
+          <div class="tag green">Climate & Ocean</div>
+          <h3>NeerAI (SIH26212) & FloatChat</h3>
+          <p>Circular wastewater + biogas telemetry (Arduino Mega) & 4D WebGL ocean query system (ORION 1.0).</p>
+        </div>
+        <div class="box">
+          <div class="tag">Personal Agents</div>
+          <h3>Mom-Mode CLI & Jarvis v2.0</h3>
+          <p>Published Mom-Mode Productivity on GitHub and architected Jarvis (jarvis-claw) with ChromaDB & Murf.ai.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: DESIGN & OPEN SOURCE -->
+    <div class="slide" data-title="06 Design & Dev">
+      <div class="eyebrow">UI/UX, Open Source & Community</div>
+      <h2>Pixels, Audits & <span class="grad">Leadership</span></h2>
+      <div class="grid-2">
+        <div class="box">
+          <div class="tag">2-Month Internship</div>
+          <h3>UI/UX Design & Research</h3>
+          <p>Ran A/B tests, WCAG accessibility audits, and usability testing after correcting offer title to UI/UX.</p>
+        </div>
+        <div class="box">
+          <div class="tag amber">Product Flows</div>
+          <h3>BoatiGo & Booking UX Layouts</h3>
+          <p>Manually crafted BoatiGo tourism mobile screens plus Earnings Analytics & Walk-in Booking UX flows.</p>
+        </div>
+        <div class="box">
+          <div class="tag green">Open Source</div>
+          <h3>GSoC 2026 & pocketpy 2.1.8</h3>
+          <p>Compiled pocketpy 2.1.8 from source and submitted your Google Summer of Code proposal.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Speaking & Teaching</div>
+          <h3>Zoho SDE Podcast & MBA Workshop</h3>
+          <p>Hosted a live competitive programming podcast and taught custom Gemini Gems to MBA students.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: TECH MATRIX -->
+    <div class="slide" data-title="07 Stack">
+      <div class="eyebrow">2026 Toolkit</div>
+      <h2>Your <span class="grad">Full-Stack Matrix</span></h2>
+      <p class="sub">Filter by discipline to inspect the tools you built with across 2026.</p>
+      <div class="toggle-row">
+        <button class="toggle-btn active" onclick="filterStack('all', this)">All (20)</button>
+        <button class="toggle-btn" onclick="filterStack('ai', this)">AI & Data</button>
+        <button class="toggle-btn" onclick="filterStack('web', this)">Web & Backend</button>
+        <button class="toggle-btn" onclick="filterStack('hw', this)">Hardware</button>
+        <button class="toggle-btn" onclick="filterStack('design', this)">Design</button>
+      </div>
+      <div class="chip-wrap" id="stackWrap"></div>
+    </div>
+
+    <!-- SLIDE 7: FILMMAKING & TANGLISH STORY -->
+    <div class="slide" data-title="08 Script">
+      <div class="eyebrow">Filmmaking & Screenwriting • Original Tanglish Draft</div>
+      <h2>Your <span class="grad">Short Film Story</span></h2>
+      <p class="sub">Your complete, unedited 4-part story in the exact Tanglish you wrote it.</p>
+      <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="openModal()">Expand Full-Screen Reader</button>
+        <button class="btn" id="copyScriptBtn" onclick="copyScript()">Copy Exact Script</button>
+      </div>
+      <div class="script-box" id="scriptContainer"></div>
+    </div>
+
+    <!-- SLIDE 8: SIDE QUESTS, CRAFT & FUEL -->
+    <div class="slide" data-title="09 Craft & Life">
+      <div class="eyebrow">Off-Screen & Side Quests</div>
+      <h2>Sculpting, Art & <span class="grad">2026 Rituals</span></h2>
+      <div class="grid-2">
+        <div class="box">
+          <div class="tag amber">Miniature Clay Sculpting</div>
+          <h3>1:64 Ferrari SF-25 (#16) & More</h3>
+          <p>Hand-sculpted Leclerc's SF-25, a merged Senna (#12) × Leclerc (#16) helmet, Nichirin katana & Hanafuda/Giyu keychain.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Illustration & Poetry</div>
+          <h3>Brush Pens, Pinup & Verse</h3>
+          <p>Water-and-fire elemental hands with watercolor blending, digital sketches in Pinup, and original poetry.</p>
+        </div>
+        <div class="box">
+          <div class="tag green">Wellness Milestone</div>
+          <h3>57.8 kg → 55.9 kg</h3>
+          <p>Hit 0.5 kg/week target with 60-min daily active goals, walking, planks, squats & daily ABC-ginger-lemon shots.</p>
+        </div>
+        <div class="box">
+          <div class="tag">Daily Fuel & Fandoms</div>
+          <h3>Orange Espresso & F1</h3>
+          <p>Sugar-free muddled orange espresso, honey-whipped coffee, 2 Orbit/Center Fresh gums, Demon Slayer & A Thousand Splendid Suns.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: 2027 QUEUE & RECEIPT -->
+    <div class="slide" data-title="10 Receipt">
+      <div class="eyebrow">2027 Queue & Official Summary</div>
+      <h2>Your <span class="grad">2026 Telemetry Receipt</span></h2>
+      <p class="sub">2027 Queue: IITM BS ML Foundations (by Jan 15) • Neosapien Voice AI project • GhostTrack 60GHz + Driver App • Digital Animation.</p>
+      <div class="receipt" id="receiptBox">
+        <div style="text-align:center; font-weight:800; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:6px;">
+          GEMINI WRAPPED 2026 // S LEHARIN NISHA
+        </div>
+        <div class="receipt-line"><span>HEADLINE AWARD</span><strong>STUDENT OF THE YEAR (AMET @ NIAT HYD)</strong></div>
+        <div class="receipt-line"><span>MAKERS CONCLAVE</span><strong>2ND PLACE (48/50) — GHOSTTRACK</strong></div>
+        <div class="receipt-line"><span>ACADEMIC CGPA</span><strong>8.8 (SEM 1) → 9.0 (SEM 2)</strong></div>
+        <div class="receipt-line"><span>STARTUP</span><strong>TARQIVI (9 SERVICES)</strong></div>
+        <div class="receipt-line"><span>SHIPPED BUILDS</span><strong>MEMODROP, VELOW AI (#8), NOLITA, SB_ENT</strong></div>
+        <div class="receipt-line"><span>OPEN SOURCE</span><strong>GSOC 2026 / POCKETPY 2.1.8</strong></div>
+        <div class="receipt-line"><span>SCREENPLAY</span><strong>4-PART TANGLISH THRILLER DRAFT</strong></div>
+        <div class="receipt-line"><span>2027 NEXT UP</span><strong>IITM ML • NEOSAPIEN • GHOSTTRACK 60GHZ</strong></div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" id="copyReceiptBtn" onclick="copyReceipt()">Copy Receipt to Clipboard</button>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <button class="btn" onclick="prevSlide()">← Prev</button>
+      <span id="counter" style="font-size:12px; color:var(--muted); font-weight:600;">01 / 10</span>
+      <button class="btn btn-primary" onclick="nextSlide()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULL SCREEN SCRIPT MODAL -->
+<div class="modal" id="scriptModal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <strong style="color:var(--cyan);">Original Tanglish Short Film Story — Full Script</strong>
+      <button class="btn" onclick="closeModal()">Close ✕</button>
+    </div>
+    <div class="script-box" id="modalScriptContainer" style="max-height:70vh;"></div>
+  </div>
+</div>
+
+<script>
+const TANG_STORY = `1. The Parallel Dream (Opening Scene):
+Oru ponnu thoongittu irukka, avalukku oru close-up shot. Ava oru parallel world maari oru dream paakura. Adhula upcoming weeks or months-la nadakka pora oru situation munnadiye theriyudhu. Aana romba specific-ah face-o details-o illa. Oru vishayathoda intention enna, edhukku nadakkudhu, adhoda effect enna aagum ngra vishayam mattum theriyudhu—real world-la spot-la theriyaadha vishayangal dream-la theriyudhu. Aana adha yaar, epdi panna poranga nu theriyaadhu; adha therinjikka ava real life-la wait panni observe pannanum.
+
+2. The Classroom Dream vs. Reality Incident:
+Andha dream-la oru paiyanum oru ponnum pakathu pakathula ukkandhirupaanga. Andha paiyan forcefully kaiya thooki andha ponnoda mandaila vachu desk-la dabaal-nu adichu full-ah ratham varra maari oru visual varum.
+Real life college-la, ponnunga pakathula ponnunga dhaan ukkaruvanga ngra naala, ava pakathula entha paiyanum ukkarala nu ava adha perusa eduthukka maatta. Aana oru naal, pakathula ukkandhirukura ponnu dream-la andha paiyan thookina adhey maari kaiya thooki ivaloda thalai pakkam kai vaika varuva. Lead ponnu bayandhu "vendam vendam kaiya edu" nu thatti viduva—indha edam oru comedy-ah irukkum, adhey samayam avalukku "iva dhaan andha aalo" nu sus-ah irukkum. Aana udane nadakkura vera oru vishayathula, dream-la vandha andha character pakathula ukkandhirukura ponnu illa, adhu vera oru aal dhaan nu avalukku confirm aayidum.
+
+3. The 45-Second Subtle Love Scene:
+Kadhaiyoda oru 45 seconds-la, oru paiyanukum indha ponnukum ulla relationship love-ah maarum/confirm aagum. Anga hugging, kissing, illa "I love you" nu edhuvume irukkaadhu.
+Character background: Indha ponnu cinema industry-la oru choreographer, good money earning. Andha paiyan oru independent artist aaga try pannittu irukkaan, easy-ah opportunity kidaikkadhu, so Zomato delivery otturaan.
+The Moment: Paiyan thannoda career struggles pathi konjam pulambittu, ponnoda kanna kooda paakama career focus-la pesittu iruppaan (background-la music pogum). Ponnu kitta neraya kaasu irundhaalum, ava thaana vaangikira maari illama, avan kitta rights eduthu edho oru chinna vishayam keppa (like "ice cream vaangi thariya" concept). Andha ponnu avana hug pannuva—idhu avanga oru nalla relationship-la irukkanga, idhu love/marriage-ku pogum ngra vishayatha confirm pannum.
+
+4. The Core Emotional & Social Message:
+Oru ponnu innoru ponnu kitta feel panni sonna udane purinjikittu console pannuvaanga. Aana oru paiyan innoru paiyan kitta sonna "chinna kuzhandha maari pannadha" nu respect panna maattanga. Ponnunga dhaan feelings-ah better-ah purinjipaanga. Oru paiyan ponnu kitta thannoda feelings-ah sollumbodhu, ava adha ketta udane, "vera yaarum purinjikkala, iva mattum dhaan purinjikira" nu andha paiyan adha love-nu thappa purinjikira chance irukku.
+Adhey maari, oru paiyan azhudha "ponnu maari azhaadha" nu solli rendu gender-aiyume degrade panranga. Yaar azhudhaalum "azhadha, sahikkala" nu sollaama, avanga ulla irukkura motha feelings-aiyum ippo full-ah azhuthu mudichidanum—konjam konjama aprom azhaama, ore time-la kotti theekka avangalukku oru safe space/person irukkanum ngra vishayam dhaan nee convey panna nenaikira message.`;
+
+const STACK = [
+  { name: "Python", cat: "ai" }, { name: "YOLOv8n-pose", cat: "ai" },
+  { name: "LangChain", cat: "ai" }, { name: "Groq / Ollama", cat: "ai" },
+  { name: "pgvector / ChromaDB", cat: "ai" }, { name: "RAGAS / LangSmith", cat: "ai" },
+  { name: "FastAPI", cat: "web" }, { name: "React.js", cat: "web" },
+  { name: "Node.js / Express", cat: "web" }, { name: "Tailwind CSS", cat: "web" },
+  { name: "Streamlit", cat: "web" }, { name: "C++ / SQL", cat: "web" },
+  { name: "Raspberry Pi 5", cat: "hw" }, { name: "ESP32", cat: "hw" },
+  { name: "24GHz Radar", cat: "hw" }, { name: "Arduino Mega 2560", cat: "hw" },
+  { name: "Adobe Illustrator", cat: "design" }, { name: "Figma", cat: "design" },
+  { name: "Framer", cat: "design" }, { name: "n8n Automation", cat: "ai" }
+];
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+let playing = true;
+let progress = 0;
+
+function init() {
+  const progRow = document.getElementById('progressRow');
+  const pillRow = document.getElementById('pillRow');
+  slides.forEach((s, idx) => {
+    const seg = document.createElement('div');
+    seg.className = 'prog-seg';
+    seg.innerHTML = `<div class="prog-fill" id="pf-${idx}"></div>`;
+    seg.onclick = () => goTo(idx);
+    progRow.appendChild(seg);
+
+    const pill = document.createElement('button');
+    pill.className = 'pill' + (idx === 0 ? ' active' : '');
+    pill.textContent = s.dataset.title;
+    pill.onclick = () => goTo(idx);
+    pillRow.appendChild(pill);
+  });
+
+  document.getElementById('scriptContainer').textContent = TANG_STORY;
+  document.getElementById('modalScriptContainer').textContent = TANG_STORY;
+  filterStack('all', document.querySelector('#stackWrap').previousElementSibling.firstElementChild);
+  updateUI();
+}
+
+function updateUI() {
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  document.querySelectorAll('.pill').forEach((p, i) => p.classList.toggle('active', i === current));
+  slides.forEach((_, i) => {
+    const pf = document.getElementById(`pf-${i}`);
+    if (i < current) pf.style.width = '100%';
+    else if (i > current) pf.style.width = '0%';
+    else pf.style.width = progress + '%';
+  });
+  document.getElementById('counter').textContent = `${String(current + 1).padStart(2, '0')} / ${slides.length}`;
+}
+
+function goTo(idx) {
+  current = (idx + slides.length) % slides.length;
+  progress = 0;
+  if (current === 7) {
+    playing = false;
+    document.getElementById('playBtn').textContent = 'Play';
+  }
+  updateUI();
+}
+function nextSlide() { goTo(current + 1); }
+function prevSlide() { goTo(current - 1); }
+
+function togglePlay() {
+  playing = !playing;
+  document.getElementById('playBtn').textContent = playing ? 'Pause' : 'Play';
+}
+
+setInterval(() => {
+  if (!playing) return;
+  progress += 1.5;
+  if (progress >= 100) {
+    if (current < slides.length - 1) goTo(current + 1);
+    else { playing = false; document.getElementById('playBtn').textContent = 'Replay'; }
+  } else {
+    const pf = document.getElementById(`pf-${current}`);
+    if (pf) pf.style.width = progress + '%';
+  }
+}, 100);
+
+function setGT(year) {
+  document.getElementById('gt2026').style.display = year === '2026' ? 'grid' : 'none';
+  document.getElementById('gt2027').style.display = year === '2027' ? 'grid' : 'none';
+  document.getElementById('gt2026Btn').classList.toggle('active', year === '2026');
+  document.getElementById('gt2027Btn').classList.toggle('active', year === '2027');
+}
+
+function filterStack(cat, btn) {
+  btn.parentElement.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const wrap = document.getElementById('stackWrap');
+  wrap.innerHTML = STACK
+    .filter(item => cat === 'all' || item.cat === cat)
+    .map(item => `<div class="chip">${item.name}</div>`)
+    .join('');
+}
+
+function openModal() {
+  playing = false;
+  document.getElementById('playBtn').textContent = 'Play';
+  document.getElementById('scriptModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('scriptModal').classList.remove('open');
+}
+
+function copyScript() {
+  navigator.clipboard.writeText(TANG_STORY);
+  const btn = document.getElementById('copyScriptBtn');
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = 'Copy Exact Script', 1800);
+}
+
+function copyReceipt() {
+  const txt = document.getElementById('receiptBox').innerText;
+  navigator.clipboard.writeText(txt);
+  const btn = document.getElementById('copyReceiptBtn');
+  btn.textContent = 'Receipt Copied!';
+  setTimeout(() => btn.textContent = 'Copy Receipt to Clipboard', 1800);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+  if (e.key === 'Escape') closeModal();
+});
+
+init();
+</script>
+</body>
+</html>
